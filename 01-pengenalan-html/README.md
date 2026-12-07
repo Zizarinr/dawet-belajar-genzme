@@ -1,115 +1,173 @@
-# Modul 01 — Pengenalan HTML
+# Pertemuan 01 — Pengenalan Web & HTML
 
-**Fase 1 · Web Foundation · Pertemuan 1**
+**Fase 1A · Frontend · Pertemuan 1 · Menuju Assignment 1**
 
-> Folder ini berisi halaman HTML pertama sebagai titik awal perjalanan. Materi bacaan lengkap (PDF/PPTX) belum tersedia untuk pertemuan ini — pembahasan teori HTML Dasar dilanjutkan di [Modul 02 — HTML Dasar](../02-html-dasar/README.md).
+> Membuat halaman web pertamamu dan memahami bagaimana browser menampilkannya.
 
 ---
 
-## Tujuan Pembelajaran
+## Di Pertemuan Ini
 
-Setelah menyelesaikan modul ini, peserta diharapkan mampu:
+Kamu akan mengenal cara kerja website secara sederhana, lalu membuat halaman web pertamamu sendiri.
 
-1. Menjelaskan fungsi HTML dalam pembuatan website.
-2. Menyiapkan tools dasar: browser dan code editor.
-3. Membuat file `index.html` pertama dan membukanya di browser.
-4. Mengenali bagian `head` dan `body` pada dokumen HTML.
+Setelah selesai, kamu bisa:
+
+1. Menjelaskan apa itu website, browser, HTML, CSS, dan JavaScript.
+2. Membuat file `index.html` dan membukanya di browser.
+3. Mengenali bagian `<head>` dan `<body>` pada halaman HTML.
+4. Membuka DevTools untuk melihat isi halaman.
+
+## Sebelum Mulai
+
+- [ ] Sudah menyelesaikan [Modul 00 — Persiapan](../00-persiapan/README.md): Chrome, VS Code, Live Server, dan folder `DAWET`.
+
+## Istilah Baru
+
+| Istilah | Arti sederhana |
+|---------|----------------|
+| **Website** | Kumpulan halaman yang saling terhubung |
+| **Browser** | Aplikasi untuk membuka website (Chrome) |
+| **Server** | Komputer yang menyimpan website dan mengirimkannya saat diminta |
+| **HTML** | Bahasa untuk menyusun isi dan struktur halaman |
+| **Tag** | Penanda dalam kurung sudut, misalnya `<body>` dan `</body>` |
+| **`<head>` / `<body>`** | Bagian informasi halaman (tidak tampil) / bagian isi halaman (tampil) |
+
+Istilah lain: [Kamus Istilah](../KAMUS-ISTILAH.md).
+
+## Langkah Belajar
+
+1. Baca **Ringkasan Materi** di bawah.
+2. Buka [`contoh/index.html`](contoh/index.html) dengan Live Server.
+3. Kerjakan **Praktik**, lalu jawab **Cek Pemahaman**.
+
+> Pertemuan ini belum punya modul PDF. Semua yang perlu kamu baca ada di halaman ini.
 
 ---
 
 ## Ringkasan Materi
 
-### 1. Apa Itu HTML?
-
-HTML (*HyperText Markup Language*) adalah bahasa penanda yang menyusun struktur dan makna konten halaman web. HTML **bukan** bahasa pemrograman — ia tidak memiliki logika seperti perulangan atau percabangan. Tugasnya memberi tahu browser bagian mana yang merupakan judul, paragraf, gambar, atau tautan.
-
-### 2. Tools yang Dibutuhkan
-
-| Tools | Fungsi | Rekomendasi |
-|-------|--------|-------------|
-| Browser | Menampilkan halaman HTML | Chrome, Edge, Firefox |
-| Code editor | Menulis dan mengedit kode | Visual Studio Code |
-| Ekstensi *Live Server* (opsional) | Auto-reload saat file disimpan | VS Code Marketplace |
-
-Tidak perlu instalasi server, Node.js, atau framework apa pun di tahap ini.
-
-### 3. Struktur Folder Sederhana
+### 1. Bagaimana Website Bekerja?
 
 ```
-DAWET/
-└── minggu-01/
-    └── index.html
+ Kamu (browser)                         Server
+      │  1. "Tolong kirim halaman ini"     │
+      │ ─────────────────────────────────► │
+      │                                    │
+      │  2. Mengirim file HTML, CSS, JS    │
+      │ ◄───────────────────────────────── │
+      │
+  3. Browser menyusun file-file itu menjadi tampilan yang kamu lihat
 ```
 
-Nama `index.html` adalah konvensi umum untuk halaman utama sebuah folder.
+Saat belajar, kamu tidak memerlukan server. File HTML di laptopmu bisa langsung dibuka oleh browser.
 
-### 4. Halaman HTML Pertama
+### 2. Tiga Bahasa Website
 
-Isi file `index.html` pada folder ini:
+| Bahasa | Tugas | Diibaratkan rumah |
+|--------|-------|-------------------|
+| **HTML** | Menyusun isi: judul, paragraf, gambar, link | Tembok dan ruangan |
+| **CSS** | Mengatur tampilan: warna, ukuran, jarak | Cat dan dekorasi |
+| **JavaScript** | Membuat halaman bereaksi: klik, hitung, cek isian | Listrik dan saklar |
+
+Pertemuan 1–3 fokus ke HTML, Pertemuan 4–6 ke CSS, dan Pertemuan 8–10 ke JavaScript.
+
+### 3. Halaman HTML Pertama
 
 ```html
 <!DOCTYPE html>
-<html lang="en" style="color-scheme: dark;">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Pertemuan 1</title>
-  </head>
-  <body>
-    Ini adalah halaman index.html
-  </body>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Halaman Pertamaku</title>
+</head>
+<body>
+    <h1>Halo, DAWET!</h1>
+    <p>Ini halaman web pertama saya.</p>
+</body>
 </html>
 ```
 
-Penjelasan singkat:
+| Baris | Artinya |
+|-------|---------|
+| `<!DOCTYPE html>` | "Hai browser, ini dokumen HTML." Selalu ditulis di baris pertama |
+| `<html lang="id">` | Pembungkus seluruh halaman; `lang="id"` artinya berbahasa Indonesia |
+| `<head>` … `</head>` | Informasi tentang halaman. **Tidak tampil** di layar |
+| `<meta charset="UTF-8">` | Agar semua huruf dan simbol tampil benar |
+| `<title>` | Judul yang muncul di **tab** browser |
+| `<body>` … `</body>` | Isi halaman yang **tampil** di layar |
+| `<h1>` dan `<p>` | Judul besar dan paragraf (dibahas lengkap di Pertemuan 2) |
 
-- `<!DOCTYPE html>` — menandai dokumen sebagai HTML5.
-- `<html>` — elemen akar yang membungkus seluruh dokumen.
-- `<head>` — informasi halaman (judul, encoding, viewport); tidak tampil di halaman.
-- `<body>` — konten yang terlihat oleh pengunjung.
+Perhatikan bahwa hampir setiap tag punya pasangan: **pembuka** `<body>` dan **penutup** `</body>` (ada garis miring `/`). Isi halaman ditulis di antara keduanya.
 
-### 5. Melihat Hasilnya
+> **Jalan pintas VS Code:** di file `.html` yang masih kosong, ketik `!` lalu tekan `Enter`. Kerangka HTML akan muncul otomatis.
 
-1. Simpan file dengan ekstensi `.html`.
-2. Buka file tersebut di browser.
-3. Ubah teks di dalam `<body>`, simpan, lalu *refresh* browser (F5).
-4. Klik kanan → **Inspect** untuk melihat struktur HTML yang sama dengan yang kamu tulis.
+### 4. Melihat Hasil dan Mengubahnya
 
----
+1. Simpan file (`Ctrl+S`).
+2. Klik kanan di area kode → **Open with Live Server**.
+3. Ubah teks di dalam `<body>`, simpan lagi, dan halaman di browser ikut berubah.
 
-## File di Folder Ini
+### 5. Mengintip Isi Halaman dengan DevTools
 
-| File | Keterangan |
-|------|------------|
-| `index.html` | Halaman HTML pertama: struktur dasar dengan judul dan satu baris teks |
-
----
-
-## Praktik & Tugas
-
-1. Buat folder baru bernama `minggu-01` di komputer sendiri.
-2. Buat file `index.html` dari nol (jangan menyalin mentah-mentah).
-3. Isi `<title>` dengan namamu, dan `<body>` dengan perkenalan singkat (2–3 baris).
-4. Buka di browser, lalu coba ubah teksnya dan lihat perubahannya.
-5. Buka **Inspect** dan temukan elemen `<h1>` atau `<p>` yang kamu tulis.
-
-**Tantangan tambahan:** tambahkan satu heading dan satu paragraf, lalu perhatikan perbedaan tampilannya.
+Tekan `F12` (atau klik kanan → **Inspect**) lalu buka tab **Elements**. Kamu akan melihat tag-tag yang sama dengan yang kamu tulis. Cara ini bisa dipakai untuk mengintip halaman web mana pun.
 
 ---
 
-## Checkpoint Pemahaman
+## Contoh Kode
 
-1. Apa kepanjangan HTML dan apa fungsinya?
+| File | Isi |
+|------|-----|
+| [`contoh/index.html`](contoh/index.html) | Halaman HTML pertama dengan judul dan satu paragraf |
+
+Coba: ganti tulisan di dalam `<h1>`, ganti isi `<title>`, lalu perhatikan bagian mana yang berubah di browser.
+
+---
+
+## Praktik
+
+1. Di folder `DAWET/minggu-01/`, buat file baru bernama `index.html`.
+2. Ketik kerangka HTML di atas **sendiri** (boleh memakai jalan pintas `!`).
+3. Isi `<title>` dengan namamu.
+4. Di dalam `<body>`, tulis perkenalan singkat 2–3 kalimat.
+5. Buka dengan Live Server, lalu ubah teksnya dan amati perubahannya.
+6. Buka DevTools (`F12`) → tab **Elements**, lalu temukan teks perkenalanmu.
+
+**Tantangan:** tambahkan satu `<h1>` berisi namamu dan satu `<p>` berisi hobimu. Apa bedanya tampilan keduanya?
+
+---
+
+## Cek Pemahaman
+
+1. Apa tugas HTML, CSS, dan JavaScript? Jelaskan dengan bahasamu sendiri.
 2. Apa perbedaan isi `<head>` dan `<body>`?
-3. Mengapa file utama biasanya diberi nama `index.html`?
-4. Apa yang terjadi jika file disimpan dengan ekstensi `.txt`?
+3. Di mana tulisan dari `<title>` muncul?
+4. Mengapa file halaman utama biasanya diberi nama `index.html`?
+5. Apa yang terjadi jika file disimpan sebagai `index.txt`, bukan `index.html`?
 
 ---
+
+## Kesalahan Umum
+
+| Gejala | Penyebab | Solusi |
+|--------|----------|--------|
+| Browser menampilkan kode, bukan halaman | Nama file bukan `.html` (mungkin `index.html.txt`) | Tampilkan ekstensi nama file di File Explorer, lalu ganti nama |
+| Perubahan tidak muncul | Belum disimpan / belum di-refresh | `Ctrl+S`, lalu `F5` (jika tidak memakai Live Server) |
+| Tulisan muncul di tempat aneh | Teks ditulis di luar `<body>` | Pindahkan ke antara `<body>` dan `</body>` |
+
+---
+
+## Isi Folder
+
+| Folder / file | Keterangan |
+|---------------|------------|
+| `README.md` | Panduan pertemuan ini |
+| `contoh/` | Kode contoh siap dibuka |
+| `arsip/` | File lama, tidak perlu dibaca |
 
 ## Referensi
 
-- MDN Web Docs — [Getting started with HTML](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content)
-- MDN Web Docs — [HTML: HyperText Markup Language](https://developer.mozilla.org/en-US/docs/Web/HTML)
+- MDN — [Getting started with HTML](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content)
+- MDN — [How the web works](https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Web_standards/How_the_web_works)
 
 ---
 
@@ -117,4 +175,4 @@ Penjelasan singkat:
 
 | ← Sebelumnya | Berikutnya → |
 |:---|:---|
-| — (awal kurikulum) | [Modul 02 — HTML Dasar](../02-html-dasar/README.md) |
+| [Modul 00 — Persiapan](../00-persiapan/README.md) | [Pertemuan 02 — HTML Dasar](../02-html-dasar/README.md) |

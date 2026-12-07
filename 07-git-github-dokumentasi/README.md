@@ -1,22 +1,53 @@
-# Modul 07 — Git, GitHub & Dokumentasi Proyek
+# Pertemuan 07 — Git, GitHub & Dokumentasi
 
-**Fase 1 · Web Foundation · Pertemuan 7**
+**Fase 1A · Frontend · Pertemuan 7 · Penutup Assignment 1**
 
-> Menyimpan proyek bukan hanya di folder lokal, tetapi juga mencatat riwayatnya dan mendokumentasikannya.
+> Menyimpan riwayat pekerjaanmu, mengunggahnya ke internet, dan menjelaskannya lewat README.
 
 ---
 
-## Tujuan Pembelajaran
+## Di Pertemuan Ini
 
-Setelah menyelesaikan materi ini, peserta diharapkan mampu:
+Sejak Pertemuan 2, semua latihanmu baru tersimpan di laptop. Sekarang kamu akan mengunggahnya ke **GitHub** agar aman, bisa dilihat orang lain, dan bisa dinilai.
 
-1. Menjelaskan perbedaan Git dan GitHub.
-2. Memahami konsep repository, commit, staging, dan remote repository.
-3. Menginstal serta melakukan konfigurasi dasar Git.
-4. Membuat repository di GitHub.
-5. Menghubungkan proyek lokal dengan repository GitHub.
-6. Mengunggah perubahan proyek menggunakan Git.
-7. Menyusun dokumentasi proyek menggunakan `README.md`.
+Setelah selesai, kamu bisa:
+
+1. Menjelaskan beda **Git** dan **GitHub**.
+2. Membuka **terminal** dan mengetik perintah dasar.
+3. Menginstal dan mengatur Git.
+4. Membuat repository di GitHub dan mengunggah proyek ke sana.
+5. Melakukan **commit** dan **push** setiap kali ada perubahan.
+6. Menulis `README.md` yang menjelaskan proyek.
+
+## Sebelum Mulai
+
+- [ ] Folder `DAWET` berisi latihan Pertemuan 2–6.
+- [ ] File `catatan.txt` berisi hal baru dan kendala (untuk bahan README).
+- [ ] Punya alamat email aktif untuk membuat akun GitHub.
+
+## Istilah Baru
+
+| Istilah | Arti sederhana |
+|---------|----------------|
+| **Git** | Aplikasi di laptop yang mencatat riwayat perubahan file, seperti "mesin waktu" |
+| **GitHub** | Website tempat menyimpan proyek Git secara online |
+| **Repository (repo)** | Folder proyek yang riwayatnya dicatat Git |
+| **Terminal** | Jendela untuk mengetik perintah ke komputer |
+| **Commit** | Menyimpan satu titik riwayat beserta pesan penjelasnya |
+| **Push** | Mengirim commit dari laptop ke GitHub |
+| **Staging (`git add`)** | Memilih perubahan yang akan di-commit |
+| **Remote / origin** | Alamat repository di GitHub |
+| **README.md** | File penjelasan proyek; tampil otomatis di halaman GitHub |
+| **Markdown** | Format teks sederhana untuk README (`#` judul, `-` daftar) |
+
+Istilah lain: [Kamus Istilah](../KAMUS-ISTILAH.md).
+
+## Langkah Belajar
+
+1. Baca **Ringkasan Materi** di bawah, lalu ikuti langkah-langkahnya sambil praktik langsung.
+2. Baca modul lengkap: [`materi/Modul-07-Git-GitHub-Dokumentasi.pdf`](materi/Modul-07-Git-GitHub-Dokumentasi.pdf).
+3. Lihat contoh README: [`contoh/README-contoh.md`](contoh/README-contoh.md).
+4. Kerjakan **Praktik** sampai semua latihanmu muncul di GitHub.
 
 ---
 
@@ -24,212 +55,183 @@ Setelah menyelesaikan materi ini, peserta diharapkan mampu:
 
 ### 1. Git vs GitHub
 
-| Aspek | Git | GitHub |
-|-------|-----|--------|
-| Bentuk | Software version control | Platform hosting repository |
-| Penggunaan | Mengelola riwayat perubahan | Menyimpan & membagikan repository |
-| Koneksi internet | Bisa dipakai lokal | Butuh internet |
-| Contoh aktivitas | Commit, branch, merge | Membuat repository, Pull Request |
+| | Git | GitHub |
+|---|-----|--------|
+| Bentuknya | Aplikasi di laptop | Website |
+| Tugasnya | Mencatat riwayat perubahan | Menyimpan dan membagikan repository secara online |
+| Perlu internet? | Tidak | Ya |
 
-**Git** mencatat setiap perubahan file proyek. **GitHub** adalah tempat penyimpanan daring untuk repository Git — bukan pengganti Git.
+Analogi: Git adalah **kamera** yang memotret kondisi proyekmu (commit), sedangkan GitHub adalah **album online** tempat foto-foto itu disimpan (push).
 
-### 2. Konsep Dasar
+### 2. Mengenal Terminal
 
-| Istilah | Arti |
-|---------|------|
-| **Repository** | Tempat penyimpanan proyek beserta riwayat perubahannya. Bisa *local* atau *remote* |
-| **Working directory** | Folder tempat kita mengedit file |
-| **Staging area** | Area sementara untuk memilih perubahan yang akan di-commit |
-| **Commit** | Catatan perubahan dengan identitas unik dan pesan |
-| **Remote** | Referensi ke repository lain (GitHub) |
-| **Branch** | Jalur pengembangan terpisah; tahap awal memakai `main` |
+Terminal adalah tempat mengetik perintah. Di VS Code: menu **Terminal** → **New Terminal** (atau ``Ctrl+` ``). Terminal akan terbuka di bagian bawah, langsung di folder yang sedang kamu buka.
 
-### 3. Persiapan
+| Perintah | Fungsi |
+|----------|--------|
+| `pwd` | Menampilkan folder tempat kamu berada sekarang |
+| `ls` | Melihat isi folder |
+| `cd nama-folder` | Masuk ke folder |
+| `cd ..` | Naik satu folder |
+
+Ketik perintah lalu tekan `Enter`. Tekan panah `↑` untuk memunculkan perintah sebelumnya.
+
+### 3. Install dan Atur Git (sekali saja)
+
+1. Unduh Git dari <https://git-scm.com/downloads> → **Windows**.
+2. Jalankan installer. Untuk pemula, **cukup klik Next terus** sampai selesai (pengaturan bawaan sudah aman).
+3. **Tutup lalu buka ulang VS Code**, kemudian ketik di terminal:
 
 ```bash
 git --version
+```
 
+Jika muncul `git version 2.xx`, Git berhasil terpasang. Lalu kenalkan dirimu ke Git:
+
+```bash
 git config --global user.name "Nama Kamu"
-git config --global user.email "email@example.com"
-git config --global --list
+git config --global user.email "email-github-kamu@example.com"
 ```
 
-Konfigurasi identitas Git **tidak** otomatis melakukan autentikasi ke akun GitHub.
+Gunakan email yang **sama** dengan email akun GitHub.
 
-### 4. Membuat Repository di GitHub
+### 4. Buat Akun dan Repository GitHub
 
-1. Buka <https://github.com/> dan login.
-2. Klik **New**.
-3. Isi nama repository, misalnya `dawet-assignment-1-nama`.
-4. Tambahkan deskripsi singkat.
-5. Pilih visibilitas sesuai kebutuhan.
-6. Untuk latihan, buat repository **kosong** (tanpa README, `.gitignore`, atau lisensi).
-7. Klik **Create repository**.
+1. Daftar di <https://github.com/signup>.
+2. Setelah login, klik tombol **+** (kanan atas) → **New repository**.
+3. Isi **Repository name**, misalnya `dawet-latihan-namakamu`.
+4. Pilih **Public**.
+5. **Jangan centang** *Add a README file*, agar repository benar-benar kosong.
+6. Klik **Create repository**. Biarkan halaman ini terbuka, karena alamat repository akan dipakai sebentar lagi.
 
-> **Perhatian:** repository Public dapat dilihat siapa saja. Jangan pernah mengunggah kata sandi, API key, token, atau data pribadi.
+### 5. Unggah Proyek Pertama Kali
 
-### 5. Menghubungkan Proyek Lokal ke GitHub
+Buka folder proyek di VS Code, buka terminal, lalu ketik **satu per satu**:
 
 ```bash
-cd Documents/website-umkm   # masuk ke folder proyek
-
-git init                    # inisialisasi repository lokal
-git status                  # cek kondisi repository
-git add .                   # masukkan perubahan ke staging area
-git commit -m "Initial commit"
-git branch -M main          # pastikan branch utama bernama main
-
-git remote add origin https://github.com/username/nama-repository.git
-git remote -v
-
-git push -u origin main
+git init                         # mulai mencatat riwayat di folder ini
+git add .                        # pilih SEMUA file (titik = semua)
+git commit -m "Initial commit"   # potret pertama + pesan
+git branch -M main               # beri nama jalur utama "main"
+git remote add origin https://github.com/USERNAME/NAMA-REPO.git   # alamat repo-mu
+git push -u origin main          # kirim ke GitHub
 ```
 
-Opsi `-u` mengatur upstream branch, sehingga berikutnya cukup menjalankan `git push`.
+Ganti `USERNAME/NAMA-REPO` dengan alamat yang tampil di halaman repository GitHub-mu.
 
-### 6. Alur Kerja Harian
+**Push pertama kali** akan memunculkan jendela login GitHub. Pilih **Sign in with your browser**, login, lalu klik **Authorize**. Ini hanya perlu dilakukan sekali.
 
-```
-ubah file → git status → git add . → git commit -m "..." → git push
-```
+Refresh halaman repository di GitHub. File-filemu sekarang sudah ada di sana! 🎉
 
-Contoh:
+### 6. Alur Harian Setelahnya
+
+Setiap kali selesai mengubah file:
 
 ```bash
-git status
-git add .
-git commit -m "Memperbaiki tampilan halaman utama"
-git push
+git status                                   # lihat file apa saja yang berubah
+git add .                                    # pilih perubahan
+git commit -m "Menambahkan halaman produk"   # potret + pesan yang jelas
+git push                                     # kirim ke GitHub
 ```
 
-**Pesan commit yang baik** menjelaskan perubahan secara spesifik:
+| Pesan commit yang baik ✅ | Kurang baik ❌ |
+|---------------------------|---------------|
+| `Menambahkan halaman produk` | `update` |
+| `Membuat navbar responsif` | `fix` |
+| `Memperbaiki gambar yang tidak muncul` | `final banget` |
 
-- ✅ `Menambahkan halaman produk`
-- ✅ `Memperbaiki navigasi website`
-- ✅ `Mengatur layout kartu produk`
-- ❌ `Update`, `Perbaikan`, `Final`
+Pesan yang baik menjelaskan **apa yang berubah**, sehingga riwayat proyekmu mudah dibaca.
 
-### 7. README.md
+### 7. Menulis README.md
 
-README adalah dokumen pengantar proyek, otomatis tampil di halaman utama repository GitHub. Format `.md` (Markdown) mendukung judul, paragraf, daftar, tautan, dan gambar.
-
-Struktur README sederhana:
+README adalah "halaman depan" proyekmu di GitHub. Buat file `README.md` di folder utama proyek (sejajar dengan `index.html`):
 
 ```markdown
-# Website UMKM
+# Nama Proyek
 
-Website sederhana untuk memperkenalkan produk dan informasi UMKM.
-
-## Deskripsi
-Proyek ini dibuat sebagai bagian dari Assignment 1 Project DAWET.
+Penjelasan singkat proyek ini.
 
 ## Fitur
-- Halaman utama
-- Halaman profil UMKM
+- Halaman beranda
 - Daftar produk
-- Informasi kontak
 
 ## Teknologi
 - HTML
 - CSS
 
-## Struktur Proyek
-website-umkm/
-├── index.html
-├── tentang.html
-├── produk.html
-├── kontak.html
-├── css/
-└── images/
-
-## Cara Menjalankan
-1. Clone repository.
-2. Buka folder proyek.
-3. Jalankan `index.html` melalui browser.
-
-## Pengembang
-Nama: Nama Peserta
-Program: Project DAWET
+## Kendala & Solusi
+- Gambar tidak muncul → path diperbaiki menjadi images/warung.svg
 ```
 
-Simpan `README.md` sejajar dengan `index.html`, lalu:
+| Tulis di README | Hasilnya di GitHub |
+|-----------------|--------------------|
+| `# Judul` | Judul besar |
+| `## Subjudul` | Subjudul |
+| `- item` | Daftar berbulatan |
+| `![Teks](screenshots/hp.png)` | Menampilkan gambar |
 
-```bash
-git add README.md
-git commit -m "Menambahkan dokumentasi proyek"
-git push
-```
-
-### 8. Kendala Umum dan Solusinya
-
-| Masalah | Penyebab | Solusi |
-|---------|----------|--------|
-| `'git' is not recognized` | Git belum terinstal / belum masuk PATH | Instal Git, buka ulang terminal, cek `git --version` |
-| `Author identity unknown` | Nama/email belum dikonfigurasi | `git config --global user.name` dan `user.email` |
-| `remote origin already exists` | Remote `origin` sudah terdaftar | Cek `git remote -v`; perbaiki dengan `git remote set-url origin URL` |
-| `! [rejected] main -> main (fetch first)` | Riwayat lokal & remote berbeda | Hindari repo GitHub berisi README saat awal; **jangan** langsung `push --force` |
-| File tidak muncul di GitHub | Belum di-add/commit/push, atau URL salah | Cek `git status`, `git remote -v`, `git log --oneline` |
+Bahan isi README sudah kamu kumpulkan di `catatan.txt` sejak Pertemuan 2. Contoh lengkapnya ada di [`contoh/README-contoh.md`](contoh/README-contoh.md).
 
 ---
 
-## File di Folder Ini
+## Praktik
 
-| File | Keterangan |
-|------|------------|
-| `Pertemuan 7 - Github & Dokumentasi.pdf` | Modul bacaan lengkap |
-
-Folder ini hanya berisi materi bacaan; praktik dilakukan pada proyek HTML/CSS masing-masing.
-
----
-
-## Praktik Mandiri
-
-1. Siapkan proyek HTML & CSS dari modul sebelumnya.
-2. Rapikan struktur folder proyek.
-3. Buat repository baru di GitHub.
-4. Hubungkan proyek lokal dengan repository tersebut.
-5. Unggah seluruh file proyek.
-6. Buat `README.md`.
-7. Lakukan minimal dua commit dengan pesan yang jelas.
-8. Pastikan semua perubahan muncul di GitHub.
-
-**Ketentuan:** repository dapat diakses untuk pemeriksaan, nama repository jelas, README sesuai kondisi proyek, tidak ada file rahasia, dan seluruh aset dapat ditemukan.
+1. Install Git dan atur nama & email (langkah 3).
+2. Buat akun GitHub dan repository **`dawet-latihan-namakamu`** (langkah 4).
+3. Buka folder `DAWET` milikmu (berisi `minggu-02` sampai `minggu-06`) di VS Code.
+4. Buat `README.md` yang menjelaskan isi setiap folder minggu dan hal yang kamu pelajari.
+5. Unggah semuanya dengan langkah 5.
+6. Ubah satu hal kecil, lalu lakukan commit & push kedua dengan pesan yang jelas.
+7. Buka repository di GitHub dan pastikan semua file dan README tampil.
 
 **Checklist:**
 
-- [ ] Git terinstal
-- [ ] Identitas Git dikonfigurasi
-- [ ] Repository GitHub dibuat
-- [ ] Proyek lokal terhubung ke GitHub
-- [ ] File proyek berhasil diunggah
-- [ ] `README.md` dibuat
-- [ ] Minimal dua commit
-- [ ] Repository dapat dibuka dan diperiksa
+- [ ] `git --version` berhasil
+- [ ] Repository `dawet-latihan-namakamu` sudah public
+- [ ] Semua latihan Pertemuan 2–6 muncul di GitHub
+- [ ] README tampil di halaman repository
+- [ ] Minimal 2 commit dengan pesan yang jelas
+
+> Setelah ini kamu siap mengerjakan **[Assignment 1](../tugas-fase-1a-frontend/assignment-1.md)**. Pakai langkah yang sama untuk repository `dawet-assignment-1-namakamu`.
 
 ---
 
-## Hubungan dengan Assignment 1
+## Cek Pemahaman
 
-Modul ini menutup rangkaian **Assignment 1: Web Foundation**. Penilaian tidak hanya melihat tampilan website, tetapi juga kerapian repository, riwayat commit, kualitas README, dan kemampuan menjelaskan pekerjaan.
+1. Apa beda Git dan GitHub?
+2. Apa yang dilakukan `git add`, `git commit`, dan `git push`?
+3. Mengapa pesan commit sebaiknya jelas?
+4. Apa saja isi README yang baik?
+5. Mengapa password atau data pribadi tidak boleh diunggah ke repository public?
 
-| Aspek | Indikator |
-|-------|-----------|
-| Repository | Tersedia dan dapat diakses |
-| Struktur | File proyek tersusun jelas |
-| Commit | Riwayat terlihat dengan pesan relevan |
-| README | Dokumentasi menjelaskan proyek dengan benar |
-| Pemahaman | Mampu menjelaskan Git, GitHub, dan alur kerjanya |
+## Kendala Umum
+
+| Pesan / gejala | Penyebab | Solusi |
+|----------------|----------|--------|
+| `'git' is not recognized` | Git belum ter-install, atau VS Code belum dibuka ulang | Install Git, **tutup dan buka lagi** VS Code, lalu cek `git --version` |
+| `Author identity unknown` | Nama/email belum diatur | Jalankan dua perintah `git config` di langkah 3 |
+| `not a git repository` | Terminal tidak berada di folder proyek, atau belum `git init` | Buka folder proyek lewat **File → Open Folder**, lalu `git init` |
+| `remote origin already exists` | `git remote add` dijalankan dua kali | Cek dengan `git remote -v`; ganti alamat dengan `git remote set-url origin URL` |
+| `rejected ... (fetch first)` | Repository GitHub dibuat dengan README sehingga tidak kosong | Paling mudah: hapus repository itu, buat lagi **tanpa** centang README. **Jangan** pakai `push --force` |
+| File tidak muncul di GitHub | Belum `add`/`commit`/`push` | Cek `git status` dan `git log --oneline` |
+
+Masih macet? Salin pesan error-nya dan tanyakan di grup DAWET.
 
 ---
+
+## Isi Folder
+
+| Folder / file | Keterangan |
+|---------------|------------|
+| `README.md` | Panduan pertemuan ini |
+| `materi/Modul-07-Git-GitHub-Dokumentasi.pdf` | Modul bacaan lengkap |
+| `contoh/README-contoh.md` | Contoh README proyek |
 
 ## Referensi
 
-- [Git Documentation](https://git-scm.com/doc)
-- [Pro Git Book](https://git-scm.com/book/en/v2)
-- [GitHub Docs](https://docs.github.com/)
-- [About Git — GitHub](https://docs.github.com/en/get-started/using-git/about-git)
-- [Creating a Repository — GitHub](https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-new-repository)
-- [GitHub Hello World](https://docs.github.com/en/get-started/start-your-journey/hello-world)
+- [Git — Downloads](https://git-scm.com/downloads)
+- GitHub Docs — [Hello World](https://docs.github.com/en/get-started/start-your-journey/hello-world)
+- GitHub Docs — [Basic writing and formatting syntax (Markdown)](https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax)
 
 ---
 
@@ -237,4 +239,4 @@ Modul ini menutup rangkaian **Assignment 1: Web Foundation**. Penilaian tidak ha
 
 | ← Sebelumnya | Berikutnya → |
 |:---|:---|
-| [Modul 06 — Responsive Web Design](../06-responsive-web-design/README.md) | [Modul 08 — JavaScript Dasar](../08-javascript-dasar/README.md) |
+| [Pertemuan 06 — Responsive Web Design](../06-responsive-web-design/README.md) | [Pertemuan 08 — JavaScript Dasar](../08-javascript-dasar/README.md) |

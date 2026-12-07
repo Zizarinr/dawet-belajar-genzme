@@ -1,0 +1,30 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 20px;
+}
+
+/* FLEXBOX: menyusun item dalam SATU arah (baris) */
+.navbar {
+    display: flex;                    /* aktifkan Flexbox */
+    justify-content: space-between;   /* item pertama di kiri, terakhir di kanan */
+    align-items: center;              /* sejajarkan item secara vertikal */
+}
+
+nav {
+    display: flex;
+    gap: 20px;                        /* jarak antar-link */
+}
+
+/* GRID: menyusun item dalam baris DAN kolom */
+.cards {
+    display: grid;                          /* aktifkan Grid */
+    grid-template-columns: repeat(3, 1fr);  /* 3 kolom sama lebar */
+    gap: 20px;                              /* jarak antar-kartu */
+}
+
+.card {
+    background: #eeeeee;
+    padding: 30px;
+    text-align: center;
+}

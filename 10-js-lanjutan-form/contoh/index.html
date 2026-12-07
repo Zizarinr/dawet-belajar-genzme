@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pendaftaran Mitra UMKM Kampus</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <header class="navbar">
+        <h1>UMKM Kampus</h1>
+        <p>Form Pendaftaran Mitra</p>
+    </header>
+
+    <main class="container">
+        <!-- KIRI: FORM -->
+        <section class="panel">
+            <h2>Daftarkan Usahamu</h2>
+
+            <!-- novalidate: validasi ditangani JavaScript agar pesannya bisa kita atur sendiri -->
+            <form id="formMitra" novalidate>
+                <div class="field">
+                    <label for="namaUsaha">Nama Usaha</label>
+                    <input type="text" id="namaUsaha" name="namaUsaha" placeholder="Contoh: Kopi Darussalam"
+                           maxlength="50" aria-describedby="error-namaUsaha">
+                    <small class="error" id="error-namaUsaha"></small>
+                </div>
+
+                <div class="field">
+                    <label for="pemilik">Nama Pemilik</label>
+                    <input type="text" id="pemilik" name="pemilik" placeholder="Nama lengkap"
+                           maxlength="50" aria-describedby="error-pemilik">
+                    <small class="error" id="error-pemilik"></small>
+                </div>
+
+                <div class="field">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" placeholder="nama@email.com"
+                           aria-describedby="error-email">
+                    <small class="error" id="error-email"></small>
+                </div>
+
+                <div class="field">
+                    <label for="whatsapp">Nomor WhatsApp</label>
+                    <input type="tel" id="whatsapp" name="whatsapp" placeholder="08xxxxxxxxxx"
+                           inputmode="numeric" maxlength="13" aria-describedby="error-whatsapp">
+                    <small class="error" id="error-whatsapp"></small>
+                </div>
+
+                <div class="field">
+                    <label for="kategori">Kategori Usaha</label>
+                    <select id="kategori" name="kategori" aria-describedby="error-kategori">
+                        <option value="">-- Pilih kategori --</option>
+                        <option value="Makanan">Makanan</option>
+                        <option value="Minuman">Minuman</option>
+                        <option value="Jasa">Jasa</option>
+                        <option value="Fashion">Fashion</option>
+                        <option value="Lainnya">Lainnya</option>
+                    </select>
+                    <small class="error" id="error-kategori"></small>
+                </div>
+
+                <div class="field">
+                    <label for="deskripsi">Deskripsi Singkat</label>
+                    <textarea id="deskripsi" name="deskripsi" rows="3" maxlength="200"
+                              placeholder="Ceritakan usahamu (minimal 20 karakter)"
+                              aria-describedby="error-deskripsi"></textarea>
+                    <small class="hint"><span id="hitungKarakter">0</span>/200 karakter</small>
+                    <small class="error" id="error-deskripsi"></small>
+                </div>
+
+                <div class="field checkbox">
+                    <input type="checkbox" id="setuju" name="setuju" aria-describedby="error-setuju">
+                    <label for="setuju">Data yang saya isi benar dan boleh ditampilkan di direktori.</label>
+                </div>
+                <small class="error" id="error-setuju"></small>
+
+                <button type="submit" class="btn">Daftar Sekarang</button>
+                <p id="pesanStatus" class="status" role="status"></p>
+            </form>
+        </section>
+
+        <!-- KANAN: DAFTAR MITRA -->
+        <section class="panel">
+            <h2>Mitra Terdaftar (<span id="jumlahMitra">0</span>)</h2>
+            <input type="search" id="cari" class="cari" placeholder="Cari nama usaha...">
+            <div id="daftarMitra" class="daftar"></div>
+        </section>
+    </main>
+</body>
+</html>

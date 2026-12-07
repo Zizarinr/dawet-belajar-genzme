@@ -1,0 +1,71 @@
+/* box-sizing: border-box -> lebar elemen SUDAH termasuk padding dan border,
+   sehingga ukuran lebih mudah ditebak dan tidak "melebar" keluar layar. */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    color: #202833;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 5%;                 /* 5% = 5 persen dari lebar layar */
+    background: #16324f;
+    color: white;
+}
+
+nav {
+    display: flex;
+    gap: 20px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+}
+
+/* Container fleksibel: 90% lebar layar, tapi maksimal 1100px */
+.container {
+    width: 90%;
+    max-width: 1100px;
+    margin: 35px auto;                /* auto = posisi di tengah */
+}
+
+.intro {
+    margin-bottom: 30px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.card {
+    padding: 24px;
+    background: #f0f3f6;
+    border-radius: 8px;               /* sudut membulat */
+}
+
+/* MEDIA QUERY:
+   aturan di dalam blok ini HANYA berlaku jika lebar layar <= 768px (tablet & HP) */
+@media (max-width: 768px) {
+    .cards {
+        grid-template-columns: 1fr;   /* kartu jadi 1 kolom */
+    }
+
+    .navbar {
+        flex-direction: column;       /* navbar jadi bersusun ke bawah */
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    nav {
+        flex-wrap: wrap;              /* link boleh turun baris jika tidak muat */
+    }
+}

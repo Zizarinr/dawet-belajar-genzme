@@ -1,0 +1,79 @@
+/* =========================================
+   STYLE.CSS — Warung Berkah (Pertemuan 4)
+   Pola setiap aturan:  selector { property: value; }
+   ========================================= */
+
+/* ---------- 1. Tampilan umum halaman ---------- */
+body {
+    font-family: Arial, sans-serif;   /* jenis huruf */
+    color: #1e293b;                   /* warna teks */
+    background-color: #f8fafc;        /* warna latar */
+    margin: 0;                        /* hapus jarak bawaan browser */
+}
+
+/* ---------- 2. Header & judul ---------- */
+header {
+    background-color: #19375f;
+    color: white;
+    padding: 16px 24px;               /* jarak di DALAM header */
+}
+
+h1 {
+    margin: 0 0 8px;                  /* atas 0, kanan-kiri 0, bawah 8px */
+    font-size: 28px;
+}
+
+h2 {
+    color: #19375f;
+}
+
+/* ---------- 3. Navigasi ----------
+   "nav a" = semua link <a> yang berada di dalam <nav> */
+nav a {
+    color: white;
+    text-decoration: none;            /* hilangkan garis bawah link */
+    font-weight: bold;
+    margin-right: 16px;               /* jarak antar-link */
+}
+
+/* ---------- 4. Isi utama ---------- */
+main {
+    padding: 24px;
+}
+
+.foto-utama {
+    width: 320px;                     /* lebar gambar */
+    border: 3px solid #19375f;        /* tebal, jenis, warna garis */
+}
+
+/* ---------- 5. Kartu produk (class) ---------- */
+.kartu-produk {
+    background-color: white;
+    border: 1px solid #cbd5e1;
+    padding: 16px;                    /* jarak isi ke garis tepi */
+    margin: 12px 0;                   /* jarak antar-kartu */
+}
+
+.foto-produk {
+    width: 240px;
+    height: 160px;
+}
+
+.harga {
+    color: #1e7b45;
+    font-weight: bold;
+    font-size: 18px;
+}
+
+.promo {
+    background-color: #fff6e5;
+    border-left: 6px solid #f4b740;
+    padding: 12px 16px;
+}
+
+/* ---------- 6. Footer ---------- */
+footer {
+    text-align: center;               /* teks rata tengah */
+    color: #64748b;
+    padding: 16px;
+}

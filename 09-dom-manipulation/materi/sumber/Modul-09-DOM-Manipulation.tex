@@ -1,0 +1,1276 @@
+\documentclass[12pt,a4paper]{article}
+
+% ==================================================
+% PACKAGE
+% ==================================================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[indonesian]{babel}
+\usepackage{geometry}
+\usepackage{setspace}
+\usepackage{parskip}
+\usepackage{titlesec}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage{tcolorbox}
+\usepackage{amssymb}
+
+% ==================================================
+% PAGE CONFIGURATION
+% ==================================================
+\geometry{
+    left=3cm,
+    right=2.5cm,
+    top=2.5cm,
+    bottom=2.5cm
+}
+
+\setstretch{1.2}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+
+% ==================================================
+% COLOR
+% ==================================================
+\definecolor{dawetblue}{RGB}{25,55,95}
+\definecolor{codebg}{RGB}{245,247,250}
+\definecolor{codeborder}{RGB}{210,218,230}
+\definecolor{softblue}{RGB}{235,242,250}
+\definecolor{darkgray}{RGB}{55,65,75}
+\definecolor{warningyellow}{RGB}{255,247,220}
+\definecolor{successgreen}{RGB}{225,243,232}
+
+% ==================================================
+% HYPERLINK
+% ==================================================
+\hypersetup{
+    colorlinks=true,
+    linkcolor=dawetblue,
+    urlcolor=dawetblue,
+    citecolor=dawetblue
+}
+
+% ==================================================
+% SECTION STYLE
+% ==================================================
+\titleformat{\section}
+{\Large\bfseries\color{dawetblue}}
+{\thesection.}{0.6em}{}
+
+\titleformat{\subsection}
+{\large\bfseries\color{darkgray}}
+{\thesubsection}{0.6em}{}
+
+% ==================================================
+% CODE LISTING
+% ==================================================
+\lstdefinestyle{dawetcode}{
+    backgroundcolor=\color{codebg},
+    basicstyle=\ttfamily\small,
+    frame=single,
+    rulecolor=\color{codeborder},
+    breaklines=true,
+    columns=fullflexible,
+    keepspaces=true,
+    showstringspaces=false,
+    tabsize=2,
+    numbers=none,
+    xleftmargin=8pt,
+    xrightmargin=8pt,
+    aboveskip=8pt,
+    belowskip=8pt
+}
+
+\lstset{style=dawetcode}
+
+% ==================================================
+% HEADER & FOOTER
+% ==================================================
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small PROJECT DAWET}
+\rhead{\small Minggu 9}
+\cfoot{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% ==================================================
+% DOCUMENT
+% ==================================================
+\begin{document}
+
+% ==================================================
+% COVER
+% ==================================================
+\begin{titlepage}
+    \centering
+
+    \vspace*{2cm}
+
+    {\Large\bfseries PROJECT DAWET\par}
+
+    \vspace{1.5cm}
+
+    {\Huge\bfseries DOM Manipulation \& Events\par}
+
+    \vspace{0.5cm}
+
+    {\Large Minggu 9 -- Assignment 2\par}
+
+    \vspace{1.5cm}
+
+    \begin{tcolorbox}[
+        colback=softblue,
+        colframe=dawetblue,
+        width=0.85\textwidth,
+        arc=2mm,
+        boxrule=0.8pt
+    ]
+        \centering
+        \textbf{Learning Focus}
+
+        Memahami Document Object Model (DOM),
+        memilih elemen HTML, mengubah konten dan
+        atribut, serta menangani interaksi pengguna
+        menggunakan JavaScript Events.
+    \end{tcolorbox}
+
+    \vfill
+
+    {\large Asynchronous Learning Program\par}
+
+    \vspace{0.3cm}
+
+    {\large Learn. Build. Understand.\par}
+
+    \vspace{1cm}
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+% ==================================================
+\section{Pendahuluan}
+% ==================================================
+
+Pada materi sebelumnya, kita telah mempelajari
+dasar-dasar JavaScript, mulai dari variabel,
+tipe data, operator, percabangan, perulangan,
+fungsi, array, hingga object.
+
+Namun, sebagian besar contoh pada materi tersebut
+masih berjalan secara terpisah dari halaman HTML.
+Kita menampilkan hasilnya melalui console dan
+belum banyak berinteraksi dengan elemen halaman.
+
+Dalam pengembangan website, JavaScript sering
+digunakan untuk mengubah konten halaman dan
+merespons tindakan pengguna.
+
+Contohnya:
+
+\begin{itemize}
+    \item Mengubah teks ketika sebuah tombol diklik.
+    \item Menampilkan atau menyembunyikan elemen.
+    \item Mengubah gambar berdasarkan pilihan pengguna.
+    \item Menambahkan produk ke daftar belanja.
+    \item Menghitung jumlah barang yang dipilih.
+    \item Mengubah tampilan halaman berdasarkan interaksi.
+\end{itemize}
+
+Untuk melakukan hal tersebut, kita perlu memahami
+Document Object Model atau DOM.
+
+\subsection{Tujuan Pembelajaran}
+
+Setelah menyelesaikan materi ini, peserta diharapkan
+mampu:
+
+\begin{enumerate}
+    \item Menjelaskan pengertian dan fungsi DOM.
+    \item Memahami hubungan antara HTML, DOM, dan JavaScript.
+    \item Memilih elemen HTML menggunakan JavaScript.
+    \item Mengubah teks dan konten elemen.
+    \item Mengubah atribut dan class elemen HTML.
+    \item Menggunakan event listener untuk menangani interaksi.
+    \item Mengambil nilai dari elemen formulir sederhana.
+    \item Membuat interaksi sederhana pada website UMKM.
+\end{enumerate}
+
+% ==================================================
+\section{Memahami Document Object Model}
+% ==================================================
+
+\subsection{Apa Itu DOM?}
+
+Document Object Model (DOM) adalah representasi
+dokumen HTML dalam bentuk struktur objek yang
+dapat diakses dan dimanipulasi menggunakan JavaScript.
+
+Ketika browser memuat dokumen HTML, browser
+membentuk struktur DOM yang merepresentasikan
+elemen-elemen di dalam dokumen tersebut.
+
+JavaScript dapat menggunakan DOM untuk:
+
+\begin{itemize}
+    \item Mengakses elemen HTML.
+    \item Mengubah teks dan konten elemen.
+    \item Mengubah atribut elemen.
+    \item Menambahkan atau menghapus elemen.
+    \item Merespons interaksi pengguna.
+\end{itemize}
+
+\subsection{Memahami Struktur DOM}
+
+Perhatikan contoh HTML berikut:
+
+\begin{lstlisting}
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <title>Website UMKM</title>
+</head>
+<body>
+    <h1>Warung Nusantara</h1>
+
+    <p>Selamat datang di website kami.</p>
+
+    <button>Hubungi Kami</button>
+</body>
+</html>
+\end{lstlisting}
+
+Browser membentuk struktur dokumen yang memiliki
+hubungan antar-node.
+
+Secara sederhana, struktur tersebut dapat
+digambarkan sebagai berikut:
+
+\begin{lstlisting}
+document
+|
+|-- html
+    |
+    |-- head
+    |   |-- title
+    |
+    |-- body
+        |-- h1
+        |-- p
+        |-- button
+\end{lstlisting}
+
+Struktur tersebut menunjukkan bahwa elemen
+HTML saling terhubung dalam bentuk hierarki.
+
+\subsection{Hubungan HTML dan DOM}
+
+HTML merupakan bahasa markup yang digunakan
+untuk menyusun struktur dokumen.
+
+DOM merupakan representasi dokumen tersebut
+yang disediakan browser agar dapat diakses
+melalui JavaScript.
+
+Dengan kata lain, JavaScript tidak sekadar
+mengubah file HTML secara langsung. JavaScript
+berinteraksi dengan representasi dokumen yang
+sedang dikelola oleh browser.
+
+Sebagai contoh, ketika JavaScript mengubah teks
+sebuah elemen, perubahan tersebut akan terlihat
+pada halaman yang sedang ditampilkan.
+
+% ==================================================
+\section{Menghubungkan JavaScript dengan DOM}
+% ==================================================
+
+\subsection{Menggunakan External JavaScript}
+
+Kita akan menggunakan file JavaScript eksternal
+agar kode tetap terpisah dari HTML.
+
+Contoh struktur folder:
+
+\begin{lstlisting}
+belajar-dom/
+|
+|-- index.html
+|-- script.js
+|-- style.css
+\end{lstlisting}
+
+Isi \texttt{index.html}:
+
+\begin{lstlisting}
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+    <title>Belajar DOM</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+
+    <h1 id="judul">Warung Nusantara</h1>
+
+    <p id="deskripsi">
+        Selamat datang di website kami.
+    </p>
+
+    <button id="tombol">
+        Klik Saya
+    </button>
+
+</body>
+</html>
+\end{lstlisting}
+
+Perhatikan atribut \texttt{defer} pada elemen
+\texttt{script}.
+
+Atribut tersebut membuat browser mengunduh
+file JavaScript tanpa menghentikan proses
+parsing HTML, lalu menjalankan script setelah
+dokumen selesai diparsing.
+
+Dengan demikian, elemen HTML yang akan diakses
+sudah tersedia ketika kode JavaScript dijalankan.
+
+\begin{tcolorbox}[
+    colback=softblue,
+    colframe=dawetblue,
+    title=\textbf{Catatan Penting}
+]
+Ada beberapa cara untuk memastikan JavaScript
+dijalankan setelah elemen HTML tersedia.
+
+Dalam materi ini, kita menggunakan atribut
+\texttt{defer} pada external script yang
+ditempatkan di bagian \texttt{head}.
+\end{tcolorbox}
+
+% ==================================================
+\section{Memilih Elemen HTML}
+% ==================================================
+
+Sebelum mengubah sebuah elemen, JavaScript harus
+menemukan dan mengakses elemen tersebut terlebih dahulu.
+
+Proses ini disebut selecting elements.
+
+\subsection{getElementById()}
+
+Method ini digunakan untuk memilih elemen berdasarkan
+nilai atribut \texttt{id}.
+
+Contoh HTML:
+
+\begin{lstlisting}
+<h1 id="judul">Warung Nusantara</h1>
+\end{lstlisting}
+
+JavaScript:
+
+\begin{lstlisting}
+const judul = document.getElementById("judul");
+
+console.log(judul);
+\end{lstlisting}
+
+Variabel \texttt{judul} sekarang menyimpan referensi
+ke elemen HTML yang memiliki ID \texttt{judul}.
+
+\subsection{querySelector()}
+
+Method \texttt{querySelector()} digunakan untuk
+memilih elemen berdasarkan CSS selector.
+
+Contoh memilih berdasarkan ID:
+
+\begin{lstlisting}
+const judul = document.querySelector("#judul");
+\end{lstlisting}
+
+Contoh memilih berdasarkan class:
+
+\begin{lstlisting}
+const deskripsi = document.querySelector(".deskripsi");
+\end{lstlisting}
+
+Contoh memilih berdasarkan nama tag:
+
+\begin{lstlisting}
+const paragraf = document.querySelector("p");
+\end{lstlisting}
+
+Method ini mengembalikan elemen pertama yang
+cocok dengan selector tersebut, atau
+\texttt{null} jika tidak ditemukan.
+
+\subsection{querySelectorAll()}
+
+Jika ingin memilih beberapa elemen sekaligus,
+kita dapat menggunakan \texttt{querySelectorAll()}.
+
+Contoh HTML:
+
+\begin{lstlisting}
+<p class="produk">Kopi Susu</p>
+<p class="produk">Teh Manis</p>
+<p class="produk">Roti Bakar</p>
+\end{lstlisting}
+
+JavaScript:
+
+\begin{lstlisting}
+const daftarProduk =
+    document.querySelectorAll(".produk");
+
+console.log(daftarProduk);
+\end{lstlisting}
+
+Method ini menghasilkan NodeList yang berisi
+seluruh elemen yang cocok dengan selector.
+
+Kita dapat mengakses setiap elemen menggunakan
+index atau perulangan.
+
+\begin{lstlisting}
+daftarProduk.forEach((produk) => {
+    console.log(produk.textContent);
+});
+\end{lstlisting}
+
+\subsection{Perbandingan Method Pemilihan Elemen}
+
+\begin{center}
+\begin{tabularx}{\textwidth}{lX}
+\toprule
+\textbf{Method} & \textbf{Fungsi} \\
+\midrule
+getElementById() & Memilih elemen berdasarkan ID. \\
+querySelector() & Memilih elemen pertama berdasarkan CSS selector. \\
+querySelectorAll() & Memilih seluruh elemen yang cocok berdasarkan CSS selector. \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+% ==================================================
+\section{Mengubah Konten Elemen}
+% ==================================================
+
+Setelah elemen berhasil dipilih, kita dapat
+mengubah konten yang ditampilkan pada halaman.
+
+\subsection{textContent}
+
+Properti \texttt{textContent} digunakan untuk
+mengakses atau mengubah teks di dalam elemen.
+
+Contoh HTML:
+
+\begin{lstlisting}
+<h1 id="judul">Warung Nusantara</h1>
+\end{lstlisting}
+
+JavaScript:
+
+\begin{lstlisting}
+const judul = document.getElementById("judul");
+
+judul.textContent = "Selamat Datang!";
+\end{lstlisting}
+
+Setelah kode dijalankan, teks judul akan berubah
+menjadi \texttt{Selamat Datang!}.
+
+\subsection{innerHTML}
+
+Properti \texttt{innerHTML} digunakan untuk
+mengakses atau mengubah markup HTML di dalam
+sebuah elemen.
+
+Contoh:
+
+\begin{lstlisting}
+const konten = document.getElementById("konten");
+
+konten.innerHTML = "<strong>Produk Terbaru</strong>";
+\end{lstlisting}
+
+Hasilnya, elemen tersebut akan menampilkan teks
+tebal karena browser memproses markup HTML yang
+diberikan.
+
+\begin{tcolorbox}[
+    colback=warningyellow,
+    colframe=orange!70!black,
+    title=\textbf{Perhatian: Penggunaan innerHTML}
+]
+Jangan memasukkan teks dari pengguna secara
+langsung ke dalam \texttt{innerHTML} tanpa
+penanganan yang tepat.
+
+Jika data tidak tepercaya diperlakukan sebagai
+HTML, hal tersebut dapat menimbulkan risiko
+Cross-Site Scripting (XSS).
+
+Untuk menampilkan teks biasa, utamakan
+\texttt{textContent}.
+\end{tcolorbox}
+
+\subsection{Perbedaan textContent dan innerHTML}
+
+\begin{center}
+\begin{tabularx}{\textwidth}{lXX}
+\toprule
+\textbf{Aspek} & \textbf{textContent} & \textbf{innerHTML} \\
+\midrule
+Fungsi & Mengelola teks &
+Mengelola markup HTML \\
+HTML tag & Ditampilkan sebagai teks &
+Diproses sebagai elemen HTML \\
+Penggunaan & Teks biasa &
+Konten HTML yang memang dibuat secara aman \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+% ==================================================
+\section{Mengubah Atribut dan Tampilan}
+% ==================================================
+
+JavaScript juga dapat mengubah atribut dan class
+elemen HTML.
+
+\subsection{Mengubah Atribut}
+
+Gunakan \texttt{setAttribute()} untuk mengatur
+atribut elemen.
+
+Contoh HTML:
+
+\begin{lstlisting}
+<img id="gambarProduk"
+     src="gambar-lama.jpg"
+     alt="Produk UMKM">
+\end{lstlisting}
+
+JavaScript:
+
+\begin{lstlisting}
+const gambar =
+    document.getElementById("gambarProduk");
+
+gambar.setAttribute("src", "gambar-baru.jpg");
+\end{lstlisting}
+
+Kita juga dapat membaca atribut menggunakan
+\texttt{getAttribute()}.
+
+\begin{lstlisting}
+const sumberGambar = gambar.getAttribute("src");
+
+console.log(sumberGambar);
+\end{lstlisting}
+
+\subsection{Mengubah Style Secara Langsung}
+
+Properti \texttt{style} dapat digunakan untuk
+mengubah CSS sebuah elemen melalui JavaScript.
+
+Contoh:
+
+\begin{lstlisting}
+const judul = document.getElementById("judul");
+
+judul.style.color = "blue";
+judul.style.fontSize = "32px";
+\end{lstlisting}
+
+Perhatikan bahwa penulisan properti CSS yang
+menggunakan tanda hubung biasanya berubah menjadi
+camelCase dalam JavaScript.
+
+Contoh:
+
+\begin{center}
+\begin{tabular}{l|l}
+\toprule
+\textbf{CSS} & \textbf{JavaScript} \\
+\midrule
+font-size & fontSize \\
+background-color & backgroundColor \\
+margin-top & marginTop \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Mengelola Class dengan classList}
+
+Dalam pengembangan website, mengubah class
+biasanya lebih terstruktur daripada mengatur
+banyak properti CSS satu per satu.
+
+Beberapa method penting:
+
+\begin{itemize}
+    \item \texttt{classList.add()}: menambahkan class.
+    \item \texttt{classList.remove()}: menghapus class.
+    \item \texttt{classList.toggle()}: menambahkan atau
+    menghapus class berdasarkan kondisi.
+    \item \texttt{classList.contains()}: memeriksa
+    apakah elemen memiliki class tertentu.
+\end{itemize}
+
+Contoh HTML:
+
+\begin{lstlisting}
+<p id="pesan" class="normal">
+    Selamat datang!
+</p>
+\end{lstlisting}
+
+CSS:
+
+\begin{lstlisting}
+.normal {
+    color: black;
+}
+
+.highlight {
+    color: blue;
+    font-weight: bold;
+}
+\end{lstlisting}
+
+JavaScript:
+
+\begin{lstlisting}
+const pesan = document.getElementById("pesan");
+
+pesan.classList.add("highlight");
+\end{lstlisting}
+
+Class \texttt{highlight} akan ditambahkan pada
+elemen tersebut.
+
+% ==================================================
+\section{Memahami JavaScript Events}
+% ==================================================
+
+\subsection{Apa Itu Event?}
+
+Event adalah kejadian atau aktivitas yang
+dikenali oleh browser.
+
+Event dapat terjadi akibat tindakan pengguna
+maupun perubahan tertentu pada dokumen.
+
+Contohnya:
+
+\begin{itemize}
+    \item Pengguna mengklik tombol.
+    \item Pengguna mengetik pada input.
+    \item Pengguna mengubah pilihan pada select.
+    \item Pengguna mengirim formulir.
+    \item Halaman selesai dimuat.
+\end{itemize}
+
+JavaScript dapat mendengarkan event tersebut
+dan menjalankan fungsi sebagai respons.
+
+\subsection{addEventListener()}
+
+Method \texttt{addEventListener()} digunakan
+untuk memasang event listener pada sebuah elemen.
+
+Struktur dasarnya:
+
+\begin{lstlisting}
+elemen.addEventListener("nama-event", fungsi);
+\end{lstlisting}
+
+Contoh HTML:
+
+\begin{lstlisting}
+<button id="tombol">Klik Saya</button>
+\end{lstlisting}
+
+JavaScript:
+
+\begin{lstlisting}
+const tombol = document.getElementById("tombol");
+
+tombol.addEventListener("click", function() {
+    console.log("Tombol berhasil diklik!");
+});
+\end{lstlisting}
+
+Ketika tombol diklik, fungsi di dalam event
+listener akan dijalankan.
+
+\subsection{Event click}
+
+Event \texttt{click} terjadi ketika pengguna
+mengklik sebuah elemen.
+
+Contoh:
+
+\begin{lstlisting}
+const tombol = document.getElementById("tombol");
+
+tombol.addEventListener("click", () => {
+    alert("Terima kasih telah berkunjung!");
+});
+\end{lstlisting}
+
+\subsection{Event input}
+
+Event \texttt{input} terjadi ketika nilai
+sebuah elemen input berubah akibat interaksi
+pengguna.
+
+Contoh HTML:
+
+\begin{lstlisting}
+<input type="text" id="nama"
+       placeholder="Masukkan nama">
+
+<p id="hasil"></p>
+\end{lstlisting}
+
+JavaScript:
+
+\begin{lstlisting}
+const inputNama = document.getElementById("nama");
+const hasil = document.getElementById("hasil");
+
+inputNama.addEventListener("input", () => {
+    hasil.textContent = inputNama.value;
+});
+\end{lstlisting}
+
+Setiap kali pengguna mengetik, teks pada
+paragraf akan diperbarui.
+
+\subsection{Event change}
+
+Event \texttt{change} terjadi ketika nilai
+suatu elemen mengalami perubahan yang telah
+dikonfirmasi oleh pengguna.
+
+Contoh HTML:
+
+\begin{lstlisting}
+<select id="kategori">
+    <option value="makanan">Makanan</option>
+    <option value="minuman">Minuman</option>
+</select>
+
+<p id="pilihan"></p>
+\end{lstlisting}
+
+JavaScript:
+
+\begin{lstlisting}
+const kategori =
+    document.getElementById("kategori");
+
+const pilihan =
+    document.getElementById("pilihan");
+
+kategori.addEventListener("change", () => {
+    pilihan.textContent =
+        "Kategori: " + kategori.value;
+});
+\end{lstlisting}
+
+\subsection{Menggunakan Event Object}
+
+Ketika sebuah event terjadi, browser menyediakan
+informasi mengenai event tersebut melalui
+event object.
+
+Contoh:
+
+\begin{lstlisting}
+const tombol = document.getElementById("tombol");
+
+tombol.addEventListener("click", (event) => {
+    console.log(event);
+    console.log(event.target);
+});
+\end{lstlisting}
+
+Parameter \texttt{event} menerima objek yang
+berisi informasi mengenai kejadian tersebut.
+
+Properti \texttt{event.target} menunjukkan
+elemen yang menjadi target event.
+
+% ==================================================
+\section{Memanipulasi Elemen HTML}
+% ==================================================
+
+Selain mengubah elemen yang sudah tersedia,
+JavaScript juga dapat membuat dan menghapus
+elemen HTML.
+
+\subsection{Membuat Elemen Baru}
+
+Gunakan \texttt{document.createElement()}
+untuk membuat elemen baru.
+
+Contoh:
+
+\begin{lstlisting}
+const paragraf = document.createElement("p");
+
+paragraf.textContent = "Produk baru tersedia!";
+\end{lstlisting}
+
+Pada tahap ini, elemen sudah dibuat dalam memori,
+tetapi belum ditambahkan ke halaman.
+
+\subsection{Menambahkan Elemen}
+
+Gunakan \texttt{appendChild()} untuk menambahkan
+elemen sebagai anak dari elemen lain.
+
+Contoh HTML:
+
+\begin{lstlisting}
+<div id="daftarProduk"></div>
+\end{lstlisting}
+
+JavaScript:
+
+\begin{lstlisting}
+const daftar =
+    document.getElementById("daftarProduk");
+
+const produk =
+    document.createElement("p");
+
+produk.textContent = "Kopi Susu";
+
+daftar.appendChild(produk);
+\end{lstlisting}
+
+Setelah perintah dijalankan, elemen paragraf
+akan muncul di dalam elemen \texttt{daftarProduk}.
+
+\subsection{Menghapus Elemen}
+
+Gunakan \texttt{remove()} untuk menghapus elemen
+dari dokumen.
+
+Contoh:
+
+\begin{lstlisting}
+const produk = document.getElementById("produk");
+
+produk.remove();
+\end{lstlisting}
+
+Method tersebut menghapus elemen yang dipilih
+dari DOM.
+
+% ==================================================
+\section{Studi Kasus: Interaksi Website UMKM}
+% ==================================================
+
+Pada bagian ini, kita akan membuat contoh sederhana
+yang menggabungkan pemilihan elemen, perubahan konten,
+dan event listener.
+
+\subsection{Tujuan Praktik}
+
+Kita akan membuat halaman yang memiliki:
+
+\begin{itemize}
+    \item Judul website.
+    \item Informasi singkat UMKM.
+    \item Tombol untuk mengubah informasi.
+    \item Daftar produk sederhana.
+    \item Tombol untuk menambahkan produk.
+\end{itemize}
+
+\subsection{Struktur Folder}
+
+Buat folder proyek dengan struktur:
+
+\begin{lstlisting}
+umkm-interaktif/
+|
+|-- index.html
+|-- style.css
+|-- script.js
+\end{lstlisting}
+
+\subsection{File index.html}
+
+\begin{lstlisting}
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>UMKM Interaktif</title>
+
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+
+    <main>
+        <h1 id="judul">Warung Nusantara</h1>
+
+        <p id="deskripsi">
+            Menyediakan makanan dan minuman lokal.
+        </p>
+
+        <button id="ubahDeskripsi">
+            Ubah Informasi
+        </button>
+
+        <h2>Daftar Produk</h2>
+
+        <ul id="daftarProduk">
+            <li>Kopi Susu</li>
+            <li>Roti Bakar</li>
+        </ul>
+
+        <button id="tambahProduk">
+            Tambah Produk
+        </button>
+    </main>
+
+</body>
+</html>
+\end{lstlisting}
+
+\subsection{File style.css}
+
+\begin{lstlisting}
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 30px;
+    background-color: #f4f6f8;
+}
+
+main {
+    max-width: 600px;
+    margin: auto;
+    padding: 25px;
+    background-color: white;
+    border-radius: 10px;
+}
+
+h1 {
+    color: #19375f;
+}
+
+button {
+    padding: 10px 15px;
+    border: none;
+    border-radius: 5px;
+    background-color: #19375f;
+    color: white;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #315b8e;
+}
+
+li {
+    margin-bottom: 8px;
+}
+\end{lstlisting}
+
+\subsection{File script.js}
+
+\begin{lstlisting}
+const deskripsi =
+    document.getElementById("deskripsi");
+
+const tombolUbah =
+    document.getElementById("ubahDeskripsi");
+
+const daftarProduk =
+    document.getElementById("daftarProduk");
+
+const tombolTambah =
+    document.getElementById("tambahProduk");
+
+tombolUbah.addEventListener("click", () => {
+    deskripsi.textContent =
+        "Kami menyediakan produk lokal berkualitas!";
+});
+
+tombolTambah.addEventListener("click", () => {
+    const produkBaru = document.createElement("li");
+
+    produkBaru.textContent = "Produk Baru";
+
+    daftarProduk.appendChild(produkBaru);
+});
+\end{lstlisting}
+
+\subsection{Analisis Praktik}
+
+Pada contoh tersebut, terdapat beberapa proses:
+
+\begin{enumerate}
+    \item JavaScript memilih elemen berdasarkan ID.
+    \item Event listener dipasang pada kedua tombol.
+    \item Ketika tombol pertama diklik, teks deskripsi
+    diperbarui menggunakan \texttt{textContent}.
+    \item Ketika tombol kedua diklik, JavaScript membuat
+    elemen \texttt{li} baru.
+    \item Elemen baru dimasukkan ke dalam daftar
+    menggunakan \texttt{appendChild()}.
+\end{enumerate}
+
+Cobalah mengubah teks, menambahkan elemen, dan
+mengganti tampilan CSS untuk memahami bagaimana
+JavaScript berinteraksi dengan halaman.
+
+% ==================================================
+\section{Kesalahan Umum dan Debugging}
+% ==================================================
+
+Beberapa kesalahan berikut sering terjadi ketika
+mulai menggunakan DOM.
+
+\subsection{Elemen Tidak Ditemukan}
+
+Contoh:
+
+\begin{lstlisting}
+const tombol = document.getElementById("tomboll");
+
+tombol.addEventListener("click", () => {
+    console.log("Diklik");
+});
+\end{lstlisting}
+
+Jika ID pada HTML sebenarnya adalah
+\texttt{tombol}, JavaScript tidak akan menemukan
+elemen karena terdapat kesalahan penulisan ID.
+
+Periksa kembali nama ID dan selector yang digunakan.
+
+\subsection{JavaScript Dijalankan Terlalu Awal}
+
+Jika JavaScript dijalankan sebelum elemen HTML
+tersedia, proses pemilihan elemen dapat menghasilkan
+\texttt{null}.
+
+Salah satu solusi adalah menggunakan atribut
+\texttt{defer} pada external script.
+
+\subsection{Menggunakan innerHTML secara Sembarangan}
+
+Memasukkan data dari pengguna secara langsung
+ke \texttt{innerHTML} dapat menimbulkan risiko
+keamanan.
+
+Untuk menampilkan teks biasa, gunakan
+\texttt{textContent}.
+
+\subsection{Tidak Memeriksa Console}
+
+Ketika program tidak berjalan sebagaimana
+mestinya, buka Developer Tools dan periksa tab
+Console.
+
+Console dapat menampilkan pesan error yang
+membantu menemukan bagian kode yang bermasalah.
+
+% ==================================================
+\section{Latihan Mandiri}
+% ==================================================
+
+Kerjakan latihan berikut untuk menguji pemahaman.
+
+\subsection{Latihan 1: Mengubah Teks}
+
+Buat halaman HTML yang memiliki:
+
+\begin{itemize}
+    \item Satu elemen heading.
+    \item Satu paragraf.
+    \item Satu tombol.
+\end{itemize}
+
+Ketika tombol diklik, ubah teks heading dan
+paragraf menggunakan JavaScript.
+
+\subsection{Latihan 2: Mengubah Tampilan}
+
+Buat tombol yang dapat mengubah warna latar
+sebuah elemen.
+
+Gunakan \texttt{classList.toggle()} untuk
+menambahkan atau menghapus class CSS.
+
+\subsection{Latihan 3: Input Interaktif}
+
+Buat sebuah input teks dan elemen paragraf.
+
+Setiap kali pengguna mengetik, tampilkan isi
+input tersebut pada paragraf.
+
+Gunakan event \texttt{input}.
+
+\subsection{Latihan 4: Daftar Produk}
+
+Buat sebuah daftar produk menggunakan elemen
+\texttt{ul} dan \texttt{li}.
+
+Tambahkan tombol yang dapat menambahkan produk
+baru ke daftar menggunakan
+\texttt{document.createElement()} dan
+\texttt{appendChild()}.
+
+\subsection{Latihan 5: Interaksi Website UMKM}
+
+Kembangkan studi kasus pada materi ini dengan
+menambahkan:
+
+\begin{enumerate}
+    \item Tombol untuk menampilkan atau menyembunyikan
+    deskripsi UMKM.
+    \item Tombol untuk mengubah nama toko.
+    \item Minimal tiga produk dalam daftar.
+    \item Tombol untuk menambahkan produk baru.
+    \item Tampilan yang tetap nyaman digunakan
+    pada perangkat mobile.
+\end{enumerate}
+
+% ==================================================
+\section{Evaluasi Pemahaman}
+% ==================================================
+
+Jawablah pertanyaan berikut menggunakan
+pemahaman sendiri.
+
+\begin{enumerate}
+    \item Apa yang dimaksud dengan DOM?
+
+    \item Mengapa JavaScript membutuhkan DOM
+    ketika ingin mengubah halaman HTML?
+
+    \item Apa perbedaan \texttt{getElementById()}
+    dan \texttt{querySelector()}?
+
+    \item Apa perbedaan \texttt{textContent}
+    dan \texttt{innerHTML}?
+
+    \item Apa fungsi \texttt{classList.toggle()}?
+
+    \item Apa yang dimaksud dengan event?
+
+    \item Apa fungsi \texttt{addEventListener()}?
+
+    \item Apa perbedaan event \texttt{click},
+    \texttt{input}, dan \texttt{change}?
+
+    \item Apa fungsi \texttt{document.createElement()}?
+
+    \item Mengapa penggunaan \texttt{defer}
+    dapat membantu memastikan elemen HTML
+    tersedia sebelum script dijalankan?
+\end{enumerate}
+
+% ==================================================
+\section{Kriteria Penyelesaian}
+% ==================================================
+
+Peserta dinyatakan telah menyelesaikan materi
+ini apabila mampu:
+
+\begin{itemize}[label=$\square$]
+    \item Menjelaskan konsep DOM.
+    \item Menghubungkan file JavaScript dengan HTML.
+    \item Memilih elemen menggunakan selector.
+    \item Mengubah teks dan konten elemen.
+    \item Mengubah atribut dan class.
+    \item Menggunakan event listener.
+    \item Mengambil nilai input sederhana.
+    \item Membuat dan menambahkan elemen baru.
+    \item Menyelesaikan praktik interaktif website UMKM.
+    \item Menjelaskan cara kerja kode yang dibuat.
+\end{itemize}
+
+% ==================================================
+\section{Penutup}
+% ==================================================
+
+DOM memungkinkan JavaScript berinteraksi dengan
+struktur halaman HTML yang sedang dikelola oleh
+browser.
+
+Melalui materi ini, kita telah mempelajari cara
+memilih elemen, mengubah konten, mengatur class,
+membuat elemen baru, dan menangani event.
+
+Kemampuan tersebut merupakan dasar untuk membangun
+website yang lebih interaktif.
+
+Pada materi berikutnya, kita akan menggunakan
+kemampuan DOM dan event untuk mengolah formulir,
+mengambil data dari input pengguna, serta melakukan
+validasi sebelum data diproses lebih lanjut.
+
+Ingat, setiap interaksi yang kita bangun harus
+memiliki tujuan dan perilaku yang jelas.
+
+\begin{center}
+    \vspace{0.5cm}
+    \textbf{\Large Learn. Build. Understand.}
+
+    \vspace{0.2cm}
+    \textit{PROJECT DAWET}
+\end{center}
+
+% ==================================================
+\section*{Referensi Pembelajaran}
+% ==================================================
+
+Gunakan dokumentasi berikut sebagai referensi
+tambahan:
+
+\begin{enumerate}
+    \item MDN -- Introduction to the DOM:
+    \url{https://developer.mozilla.org/en-US/docs/Web/API/Document_Object_Model/Introduction}
+
+    \item MDN -- Document:
+    \url{https://developer.mozilla.org/en-US/docs/Web/API/Document}
+
+    \item MDN -- Element:
+    \url{https://developer.mozilla.org/en-US/docs/Web/API/Element}
+
+    \item MDN -- addEventListener():
+    \url{https://developer.mozilla.org/en-US/docs/Web/API/EventTarget/addEventListener}
+
+    \item MDN -- Introduction to Events:
+    \url{https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/Events}
+\end{enumerate}
+
+\end{document}

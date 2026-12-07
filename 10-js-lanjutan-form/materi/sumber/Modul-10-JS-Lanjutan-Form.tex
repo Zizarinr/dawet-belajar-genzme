@@ -1,0 +1,967 @@
+\documentclass[12pt,a4paper]{article}
+
+% ==================================================
+% PACKAGE
+% ==================================================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[indonesian]{babel}
+\usepackage{geometry}
+\usepackage{setspace}
+\usepackage{parskip}
+\usepackage{titlesec}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage{tcolorbox}
+\usepackage{amssymb}
+
+% ==================================================
+% PAGE CONFIGURATION
+% ==================================================
+\geometry{
+    left=3cm,
+    right=2.5cm,
+    top=2.5cm,
+    bottom=2.5cm
+}
+
+\setstretch{1.2}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\headheight}{14pt}
+
+% ==================================================
+% COLOR
+% ==================================================
+\definecolor{dawetblue}{RGB}{25,55,95}
+\definecolor{codebg}{RGB}{245,247,250}
+\definecolor{codeborder}{RGB}{210,218,230}
+\definecolor{softblue}{RGB}{235,242,250}
+\definecolor{darkgray}{RGB}{55,65,75}
+\definecolor{warningyellow}{RGB}{255,247,220}
+\definecolor{successgreen}{RGB}{225,243,232}
+
+% ==================================================
+% HYPERLINK
+% ==================================================
+\hypersetup{
+    colorlinks=true,
+    linkcolor=dawetblue,
+    urlcolor=dawetblue,
+    citecolor=dawetblue
+}
+
+% ==================================================
+% SECTION STYLE
+% ==================================================
+\titleformat{\section}
+{\Large\bfseries\color{dawetblue}}
+{\thesection.}{0.6em}{}
+
+\titleformat{\subsection}
+{\large\bfseries\color{darkgray}}
+{\thesubsection}{0.6em}{}
+
+% ==================================================
+% CODE LISTING
+% ==================================================
+\lstdefinestyle{dawetcode}{
+    backgroundcolor=\color{codebg},
+    basicstyle=\ttfamily\small,
+    frame=single,
+    rulecolor=\color{codeborder},
+    breaklines=true,
+    columns=fullflexible,
+    keepspaces=true,
+    showstringspaces=false,
+    tabsize=2,
+    numbers=none,
+    xleftmargin=8pt,
+    xrightmargin=8pt,
+    aboveskip=8pt,
+    belowskip=8pt
+}
+
+\lstset{style=dawetcode}
+
+% ==================================================
+% BOX
+% ==================================================
+\newtcolorbox{infobox}[1]{
+    colback=softblue,
+    colframe=dawetblue,
+    arc=2mm,
+    boxrule=0.6pt,
+    title={#1},
+    fonttitle=\bfseries
+}
+
+\newtcolorbox{warnbox}[1]{
+    colback=warningyellow,
+    colframe=orange!70!black,
+    arc=2mm,
+    boxrule=0.6pt,
+    title={#1},
+    fonttitle=\bfseries
+}
+
+% ==================================================
+% HEADER & FOOTER
+% ==================================================
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small PROJECT DAWET}
+\rhead{\small Minggu 10}
+\cfoot{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% ==================================================
+% DOCUMENT
+% ==================================================
+\begin{document}
+
+% ==================================================
+% COVER
+% ==================================================
+\begin{titlepage}
+    \centering
+
+    \vspace*{2cm}
+
+    {\Large\bfseries PROJECT DAWET\par}
+
+    \vspace{1.5cm}
+
+    {\Huge\bfseries JavaScript Lanjutan\\[0.2cm] \& Form Handling\par}
+
+    \vspace{0.5cm}
+
+    {\Large Minggu 10 -- Assignment 2\par}
+
+    \vspace{1.5cm}
+
+    \begin{tcolorbox}[
+        colback=softblue,
+        colframe=dawetblue,
+        width=0.85\textwidth,
+        arc=2mm,
+        boxrule=0.8pt
+    ]
+        \centering
+        \textbf{Learning Focus}
+
+        Mengambil data dari formulir, memvalidasi
+        input pengguna, menampilkan pesan tanpa
+        reload, menampilkan data ke halaman, dan
+        menyimpannya di browser menggunakan
+        localStorage.
+    \end{tcolorbox}
+
+    \vfill
+
+    {\large Asynchronous Learning Program\par}
+
+    \vspace{0.3cm}
+
+    {\large Learn. Build. Understand.\par}
+
+    \vspace{1cm}
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+% ==================================================
+\section{Pendahuluan}
+% ==================================================
+
+Pada materi sebelumnya, kita telah mempelajari
+DOM: memilih elemen, mengubah konten, mengatur
+class, membuat elemen baru, dan menangani event.
+
+Hampir setiap website membutuhkan formulir.
+Portal UMKM Kampus, misalnya, membutuhkan form
+pendaftaran mitra. Formulir yang baik tidak hanya
+mengumpulkan data, tetapi juga:
+
+\begin{itemize}
+    \item Memastikan data yang diisi lengkap dan benar.
+    \item Memberi tahu pengguna bagian mana yang salah.
+    \item Memberi umpan balik tanpa memuat ulang halaman.
+    \item Menampilkan data yang berhasil dikirim.
+\end{itemize}
+
+Pada materi ini kita akan membangun
+\textbf{Form Pendaftaran Mitra UMKM} yang lengkap
+dengan validasi, daftar mitra, pencarian, dan
+penyimpanan data di browser.
+
+\subsection{Tujuan Pembelajaran}
+
+Setelah menyelesaikan materi ini, peserta diharapkan
+mampu:
+
+\begin{enumerate}
+    \item Menyusun formulir HTML yang rapi dan mudah diakses.
+    \item Mengambil nilai dari \texttt{input}, \texttt{select},
+    \texttt{textarea}, dan \texttt{checkbox}.
+    \item Menangani event \texttt{submit} dan menggunakan
+    \texttt{preventDefault()}.
+    \item Membuat validasi input menggunakan JavaScript.
+    \item Menampilkan pesan error dan sukses tanpa reload halaman.
+    \item Mengubah data dari form menjadi object dan array.
+    \item Menampilkan (render) data array ke halaman.
+    \item Menyimpan data di browser menggunakan \texttt{localStorage}.
+\end{enumerate}
+
+% ==================================================
+\section{Anatomi Formulir HTML}
+% ==================================================
+
+Sebelum masuk ke JavaScript, pastikan struktur
+form-nya benar terlebih dahulu.
+
+\begin{lstlisting}
+<form id="formMitra" novalidate>
+    <div class="field">
+        <label for="namaUsaha">Nama Usaha</label>
+        <input type="text" id="namaUsaha" name="namaUsaha">
+        <small class="error" id="error-namaUsaha"></small>
+    </div>
+
+    <button type="submit">Daftar Sekarang</button>
+</form>
+\end{lstlisting}
+
+Beberapa hal penting:
+
+\begin{itemize}
+    \item \texttt{<form>} membungkus seluruh isian.
+    \item \texttt{<label for="...">} harus sama dengan
+    \texttt{id} input. Klik label akan memfokuskan input,
+    dan pembaca layar dapat membacakan nama field.
+    \item \texttt{id} dipakai JavaScript untuk memilih elemen.
+    \item \texttt{name} adalah nama data saat form dikirim
+    ke server (dipakai nanti di Fase Backend).
+    \item \texttt{<button type="submit">} memicu event
+    \texttt{submit} pada form.
+    \item \texttt{<small class="error">} adalah tempat
+    pesan error yang nanti diisi JavaScript.
+\end{itemize}
+
+\subsection{Jenis Input yang Sering Dipakai}
+
+\begin{tabularx}{\textwidth}{@{}lX@{}}
+\toprule
+\textbf{Elemen} & \textbf{Kegunaan} \\
+\midrule
+\texttt{type="text"} & Teks bebas, misalnya nama. \\
+\texttt{type="email"} & Email. Di ponsel memunculkan keyboard dengan tombol @. \\
+\texttt{type="tel"} & Nomor telepon. Bisa ditambah \texttt{inputmode="numeric"}. \\
+\texttt{type="number"} & Angka, misalnya harga. \\
+\texttt{type="checkbox"} & Pilihan ya/tidak, misalnya persetujuan. \\
+\texttt{<select>} & Memilih satu dari beberapa opsi. \\
+\texttt{<textarea>} & Teks panjang beberapa baris. \\
+\bottomrule
+\end{tabularx}
+
+\subsection{Validasi Bawaan HTML vs Validasi JavaScript}
+
+HTML sudah memiliki validasi bawaan melalui atribut
+seperti \texttt{required}, \texttt{minlength},
+\texttt{maxlength}, \texttt{pattern}, dan
+\texttt{type="email"}. Validasi ini praktis, tetapi
+tampilan dan bahasa pesannya ditentukan browser.
+
+Pada materi ini kita menambahkan atribut
+\texttt{novalidate} pada \texttt{<form>} agar
+browser tidak menampilkan pesan bawaannya. Validasi
+kita tangani sendiri dengan JavaScript sehingga
+pesan dan tampilannya bisa diatur.
+
+\begin{warnbox}{Penting}
+Validasi di browser (frontend) hanya membantu
+pengguna. Pengguna yang paham teknis tetap bisa
+melewatinya. Karena itu, pada Fase Backend nanti
+data juga akan divalidasi ulang di server.
+\end{warnbox}
+
+% ==================================================
+\section{Mengambil Nilai dari Form}
+% ==================================================
+
+Setiap elemen form memiliki properti untuk
+membaca nilainya.
+
+\begin{lstlisting}
+// input, select, textarea -> .value (selalu string)
+const nama = document.getElementById("namaUsaha").value;
+
+// checkbox -> .checked (true / false)
+const setuju = document.getElementById("setuju").checked;
+
+// select -> .value berisi value dari option yang dipilih
+const kategori = document.getElementById("kategori").value;
+\end{lstlisting}
+
+\subsection{Membersihkan Spasi dengan trim()}
+
+Pengguna sering tidak sengaja menambahkan spasi.
+Method \texttt{trim()} menghapus spasi di awal dan
+akhir teks.
+
+\begin{lstlisting}
+"   Kopi Darussalam  ".trim(); // "Kopi Darussalam"
+"     ".trim();                // "" (dianggap kosong)
+\end{lstlisting}
+
+\subsection{Mengubah String Menjadi Angka}
+
+Nilai \texttt{.value} selalu bertipe string,
+bahkan pada \texttt{type="number"}.
+
+\begin{lstlisting}
+const harga = document.getElementById("harga").value; // "15000"
+const hargaAngka = Number(harga);                     // 15000
+
+console.log(harga + 1000);      // "150001000" (digabung!)
+console.log(hargaAngka + 1000); // 16000
+\end{lstlisting}
+
+\subsection{Mengumpulkan Data ke Dalam Object}
+
+Agar rapi, kumpulkan semua nilai ke dalam satu object.
+
+\begin{lstlisting}
+function ambilDataForm() {
+    return {
+        namaUsaha: document.getElementById("namaUsaha").value.trim(),
+        email: document.getElementById("email").value.trim(),
+        kategori: document.getElementById("kategori").value,
+        setuju: document.getElementById("setuju").checked
+    };
+}
+\end{lstlisting}
+
+% ==================================================
+\section{Event submit dan preventDefault()}
+% ==================================================
+
+Secara bawaan, ketika form dikirim, browser akan
+memuat ulang (reload) halaman. Semua isian hilang
+dan JavaScript kita tidak sempat memproses data.
+
+Untuk mencegahnya, gunakan
+\texttt{event.preventDefault()}.
+
+\begin{lstlisting}
+const form = document.getElementById("formMitra");
+
+form.addEventListener("submit", (event) => {
+    event.preventDefault(); // cegah reload halaman
+
+    const data = ambilDataForm();
+    console.log(data);
+});
+\end{lstlisting}
+
+\begin{infobox}{Kenapa submit, bukan click?}
+Pasang listener pada event \texttt{submit} milik
+\texttt{form}, bukan \texttt{click} milik tombol.
+Event \texttt{submit} juga terjadi ketika pengguna
+menekan tombol Enter di dalam input, sehingga
+semua cara mengirim form tertangani.
+\end{infobox}
+
+% ==================================================
+\section{Validasi Input dengan JavaScript}
+% ==================================================
+
+Validasi adalah proses memeriksa apakah data sesuai
+aturan sebelum diproses. Aturan yang umum dipakai:
+
+\begin{itemize}
+    \item Field wajib tidak boleh kosong.
+    \item Panjang minimal atau maksimal teks.
+    \item Format tertentu, seperti email dan nomor telepon.
+    \item Pilihan harus dipilih atau dicentang.
+\end{itemize}
+
+\subsection{Mengenal Regular Expression Sederhana}
+
+\textit{Regular expression} (regex) adalah pola untuk
+mencocokkan teks. Kita tidak perlu menghafalnya; cukup
+memahami cara memakainya dengan method \texttt{test()}.
+
+\begin{lstlisting}
+const polaEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+polaEmail.test("nama@email.com"); // true
+polaEmail.test("nama@email");     // false
+
+// diawali 08, lalu 8 sampai 11 angka (total 10-13 angka)
+const polaWhatsapp = /^08[0-9]{8,11}$/;
+polaWhatsapp.test("081234567890"); // true
+polaWhatsapp.test("0812-3456");    // false
+\end{lstlisting}
+
+\begin{tabularx}{\textwidth}{@{}lX@{}}
+\toprule
+\textbf{Simbol} & \textbf{Arti} \\
+\midrule
+\texttt{\textasciicircum} dan \texttt{\$} & Awal dan akhir teks. \\
+\texttt{[0-9]} & Satu karakter angka. \\
+\texttt{\{8,11\}} & Diulang 8 sampai 11 kali. \\
+\texttt{[\textasciicircum\textbackslash s@]+} & Satu atau lebih karakter yang bukan spasi dan bukan @. \\
+\texttt{\textbackslash .} & Karakter titik. \\
+\bottomrule
+\end{tabularx}
+
+\subsection{Fungsi Validasi}
+
+Buat satu fungsi yang menerima data, lalu
+mengembalikan object berisi pesan error. Jika
+object tersebut kosong, berarti semua data valid.
+
+\begin{lstlisting}
+function validasi(data) {
+    const errors = {};
+    const polaEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    if (data.namaUsaha === "") {
+        errors.namaUsaha = "Nama usaha wajib diisi.";
+    } else if (data.namaUsaha.length < 3) {
+        errors.namaUsaha = "Nama usaha minimal 3 karakter.";
+    }
+
+    if (data.email === "") {
+        errors.email = "Email wajib diisi.";
+    } else if (!polaEmail.test(data.email)) {
+        errors.email = "Format email belum benar.";
+    }
+
+    if (data.kategori === "") {
+        errors.kategori = "Pilih salah satu kategori.";
+    }
+
+    if (!data.setuju) {
+        errors.setuju = "Centang persetujuan terlebih dahulu.";
+    }
+
+    return errors;
+}
+\end{lstlisting}
+
+Untuk memeriksa apakah ada error, hitung jumlah
+key pada object:
+
+\begin{lstlisting}
+const errors = validasi(data);
+
+if (Object.keys(errors).length > 0) {
+    // masih ada error, hentikan proses
+} else {
+    // semua valid, lanjutkan
+}
+\end{lstlisting}
+
+% ==================================================
+\section{Menampilkan Pesan Tanpa Reload}
+% ==================================================
+
+\subsection{Pesan Error per Field}
+
+Pesan error paling membantu jika muncul tepat di
+bawah field yang salah. Karena setiap elemen error
+memiliki id \texttt{error-<nama field>}, kita bisa
+mengisinya menggunakan perulangan.
+
+\begin{lstlisting}
+const DAFTAR_FIELD = ["namaUsaha", "email", "kategori", "setuju"];
+
+function tampilkanError(errors) {
+    DAFTAR_FIELD.forEach((namaField) => {
+        const pesan = errors[namaField] || "";
+
+        document.getElementById("error-" + namaField)
+            .textContent = pesan;
+
+        document.getElementById(namaField)
+            .classList.toggle("invalid", pesan !== "");
+    });
+}
+\end{lstlisting}
+
+Jika diberi argumen kedua (sebuah kondisi),
+\texttt{classList.toggle()} akan \textbf{menambahkan} class jika
+kondisi \texttt{true} dan \textbf{menghapus} class
+jika \texttt{false}. Class \texttt{.invalid} di CSS
+memberi warna merah pada field.
+
+\begin{lstlisting}
+.invalid {
+    border-color: #c0392b;
+    background-color: #fdf2f1;
+}
+
+.error {
+    color: #c0392b;
+}
+\end{lstlisting}
+
+\subsection{Pesan Status Sukses atau Gagal}
+
+\begin{lstlisting}
+<p id="pesanStatus" class="status" role="status"></p>
+\end{lstlisting}
+
+\begin{lstlisting}
+function tampilkanStatus(pesan, jenis) {
+    pesanStatus.textContent = pesan;
+    pesanStatus.className = "status " + jenis; // "sukses" / "gagal"
+}
+\end{lstlisting}
+
+Atribut \texttt{role="status"} membuat pembaca layar
+mengumumkan pesan ketika isinya berubah.
+
+\subsection{Menghapus Error Saat Pengguna Mengetik}
+
+Event \texttt{input} dari setiap field akan
+``naik'' ke elemen induknya (disebut
+\textit{event bubbling}). Karena itu cukup satu
+listener pada form untuk mengetahui field mana
+yang sedang diubah melalui \texttt{event.target}.
+
+\begin{lstlisting}
+form.addEventListener("input", (event) => {
+    bersihkanError(event.target.id);
+});
+\end{lstlisting}
+
+% ==================================================
+\section{Dari Form ke Daftar Data}
+% ==================================================
+
+Setelah data valid, simpan ke dalam array of
+objects. Pola ini sudah kita kenal di materi
+JavaScript Dasar.
+
+\begin{lstlisting}
+let mitra = [];
+
+const mitraBaru = {
+    id: Date.now(),     // angka unik sederhana
+    namaUsaha: data.namaUsaha,
+    kategori: data.kategori,
+    tanggal: new Date().toLocaleDateString("id-ID")
+};
+
+mitra.push(mitraBaru);
+form.reset(); // kosongkan kembali seluruh isian
+\end{lstlisting}
+
+\subsection{Render: Menggambar Array ke Halaman}
+
+\textit{Render} adalah proses mengubah data menjadi
+elemen HTML. Polanya: kosongkan wadah, lalu buat
+elemen untuk setiap item.
+
+\begin{lstlisting}
+function render() {
+    daftarMitra.textContent = ""; // kosongkan wadah
+
+    mitra.forEach((item) => {
+        const kartu = document.createElement("article");
+        kartu.className = "card";
+
+        const judul = document.createElement("h3");
+        judul.textContent = item.namaUsaha;
+
+        kartu.appendChild(judul);
+        daftarMitra.appendChild(kartu);
+    });
+}
+\end{lstlisting}
+
+Setiap kali data berubah (tambah, hapus, cari),
+cukup panggil \texttt{render()} lagi. Prinsipnya:
+\textbf{data adalah sumber kebenaran, tampilan
+mengikuti data.}
+
+\begin{warnbox}{Gunakan textContent untuk data pengguna}
+Jangan memasukkan isian pengguna dengan
+\texttt{innerHTML}. Jika seseorang mengisi nama
+usaha dengan kode HTML atau script, kode itu akan
+ikut dijalankan. Dengan \texttt{textContent},
+isian tersebut hanya tampil sebagai teks biasa.
+\end{warnbox}
+
+\subsection{Mencari dan Menghapus Data}
+
+Method \texttt{filter()} membuat array baru yang
+hanya berisi item yang memenuhi syarat.
+
+\begin{lstlisting}
+// Pencarian berdasarkan nama
+const hasil = mitra.filter((item) =>
+    item.namaUsaha.toLowerCase().includes(kataKunci)
+);
+
+// Menghapus = menyaring semua item kecuali yang dihapus
+mitra = mitra.filter((item) => item.id !== id);
+\end{lstlisting}
+
+% ==================================================
+\section{Menyimpan Data dengan localStorage}
+% ==================================================
+
+Array \texttt{mitra} akan hilang ketika halaman
+di-refresh. Untuk menyimpannya di browser, gunakan
+\texttt{localStorage}.
+
+\texttt{localStorage} hanya dapat menyimpan
+\textbf{string}. Karena itu array harus diubah
+menjadi teks JSON terlebih dahulu.
+
+\begin{lstlisting}
+const STORAGE_KEY = "dawet-mitra-umkm";
+
+// Menyimpan: array -> string JSON
+localStorage.setItem(STORAGE_KEY, JSON.stringify(mitra));
+
+// Memuat: string JSON -> array
+const dataTersimpan = localStorage.getItem(STORAGE_KEY);
+let mitra = dataTersimpan ? JSON.parse(dataTersimpan) : [];
+\end{lstlisting}
+
+\begin{tabularx}{\textwidth}{@{}lX@{}}
+\toprule
+\textbf{Method} & \textbf{Fungsi} \\
+\midrule
+\texttt{setItem(key, value)} & Menyimpan data. \\
+\texttt{getItem(key)} & Mengambil data (\texttt{null} jika belum ada). \\
+\texttt{removeItem(key)} & Menghapus satu data. \\
+\texttt{JSON.stringify()} & Mengubah array/object menjadi string. \\
+\texttt{JSON.parse()} & Mengubah string JSON kembali menjadi array/object. \\
+\bottomrule
+\end{tabularx}
+
+Data dapat dilihat di \textbf{DevTools
+$\rightarrow$ Application $\rightarrow$
+Local Storage}.
+
+\begin{warnbox}{Keterbatasan localStorage}
+\begin{itemize}[leftmargin=*]
+    \item Data hanya ada di browser dan perangkat itu
+    sendiri. Pengguna lain tidak bisa melihatnya.
+    \item Data bisa dihapus pengguna kapan saja.
+    \item Jangan menyimpan password atau data sensitif.
+\end{itemize}
+Karena itu, aplikasi sungguhan menyimpan data di
+\textbf{server dan database}. Itulah yang akan
+dipelajari pada Fase Backend.
+\end{warnbox}
+
+% ==================================================
+\section{Studi Kasus: Form Pendaftaran Mitra UMKM}
+% ==================================================
+
+Seluruh konsep di atas digabungkan dalam satu
+aplikasi. Kode lengkap tersedia di folder
+\texttt{contoh/} pada repository.
+
+\subsection{Fitur}
+
+\begin{itemize}
+    \item Form: nama usaha, pemilik, email, nomor
+    WhatsApp, kategori, deskripsi, dan persetujuan.
+    \item Validasi setiap field dengan pesan error di
+    bawahnya.
+    \item Penghitung karakter pada deskripsi.
+    \item Pesan sukses atau gagal tanpa reload.
+    \item Daftar mitra berbentuk kartu, lengkap dengan
+    pencarian dan tombol hapus.
+    \item Data tetap ada setelah refresh (localStorage).
+    \item Layout dua kolom dengan Grid, menjadi satu
+    kolom di layar kecil.
+\end{itemize}
+
+\subsection{Struktur Folder}
+
+\begin{lstlisting}
+contoh/
+|
+|-- index.html
+|-- style.css
+|-- script.js
+\end{lstlisting}
+
+\subsection{Alur Program}
+
+\begin{enumerate}
+    \item Saat halaman dibuka, data dimuat dari
+    localStorage lalu \texttt{render()} dipanggil.
+    \item Pengguna mengisi form dan menekan
+    \textbf{Daftar Sekarang}.
+    \item Event \texttt{submit} dicegat dengan
+    \texttt{preventDefault()}.
+    \item \texttt{ambilDataForm()} mengumpulkan nilai
+    menjadi object.
+    \item \texttt{validasi()} mengembalikan object error.
+    \item \texttt{tampilkanError()} menampilkan pesan
+    di bawah setiap field.
+    \item Jika ada error, proses berhenti dan pesan
+    gagal ditampilkan.
+    \item Jika valid, data ditambahkan ke array,
+    disimpan ke localStorage, lalu \texttt{render()}
+    dipanggil dan form dikosongkan.
+\end{enumerate}
+
+\subsection{Bagian Inti script.js}
+
+\begin{lstlisting}
+form.addEventListener("submit", (event) => {
+    event.preventDefault();
+
+    const data = ambilDataForm();
+    const errors = validasi(data);
+    tampilkanError(errors);
+
+    if (Object.keys(errors).length > 0) {
+        tampilkanStatus("Pendaftaran gagal. Periksa kembali isian yang ditandai merah.", "gagal");
+        return;
+    }
+
+    const mitraBaru = {
+        id: Date.now(),
+        namaUsaha: data.namaUsaha,
+        pemilik: data.pemilik,
+        email: data.email,
+        whatsapp: data.whatsapp,
+        kategori: data.kategori,
+        deskripsi: data.deskripsi,
+        tanggal: new Date().toLocaleDateString("id-ID")
+    };
+
+    mitra.push(mitraBaru);
+    simpanData();
+    render();
+
+    form.reset();
+    hitungKarakter.textContent = "0";
+    tampilkanStatus(data.namaUsaha + " berhasil didaftarkan!", "sukses");
+});
+\end{lstlisting}
+
+Buka file \texttt{contoh/script.js} untuk membaca
+kode lengkapnya. Setiap bagian diberi komentar
+bernomor agar mudah diikuti.
+
+\subsection{Cara Mencoba}
+
+\begin{enumerate}
+    \item Buka \texttt{contoh/index.html} dengan
+    Live Server.
+    \item Tekan \textbf{Daftar Sekarang} tanpa mengisi
+    apa pun. Amati pesan error.
+    \item Isi email dengan \texttt{nama@email}. Amati
+    pesan formatnya.
+    \item Isi semua field dengan benar, lalu kirim.
+    \item Refresh halaman. Data harus tetap ada.
+    \item Coba fitur pencarian dan hapus.
+    \item Ubah lebar layar menggunakan DevTools
+    (\textit{Toggle device toolbar}).
+\end{enumerate}
+
+% ==================================================
+\section{Kesalahan Umum dan Debugging}
+% ==================================================
+
+\subsection{Halaman Reload Saat Submit}
+
+Penyebab: lupa \texttt{event.preventDefault()},
+atau listener dipasang pada tombol (\texttt{click})
+alih-alih pada form (\texttt{submit}).
+
+\subsection{Nilai Selalu Kosong}
+
+Penyebab: nilai diambil di luar event handler,
+yaitu saat halaman baru dibuka ketika input masih
+kosong. Ambil \texttt{.value} \textbf{di dalam}
+handler submit.
+
+\begin{lstlisting}
+// SALAH: diambil sekali saat halaman dibuka
+const nama = document.getElementById("namaUsaha").value;
+
+// BENAR: diambil setiap kali form dikirim
+form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const nama = document.getElementById("namaUsaha").value;
+});
+\end{lstlisting}
+
+\subsection{Angka Tergabung Seperti Teks}
+
+Penyebab: \texttt{.value} adalah string. Gunakan
+\texttt{Number()} sebelum menghitung.
+
+\subsection{Data Tampil Dobel}
+
+Penyebab: lupa mengosongkan wadah di awal
+\texttt{render()}, sehingga elemen lama tidak
+dihapus sebelum elemen baru ditambahkan.
+
+\subsection{Error JSON.parse}
+
+Penyebab: isi localStorage bukan JSON yang valid.
+Bungkus dengan \texttt{try...catch}, atau hapus data
+melalui DevTools $\rightarrow$ Application.
+
+% ==================================================
+\section{Latihan Mandiri}
+% ==================================================
+
+\subsection{Latihan 1: Form Kontak}
+
+Buat form berisi nama, email, dan pesan. Saat
+dikirim, tampilkan ringkasan isian di bawah form
+tanpa reload halaman.
+
+\subsection{Latihan 2: Validasi Kata Sandi}
+
+Buat form dengan input kata sandi dan konfirmasi
+kata sandi. Tampilkan error jika kata sandi kurang
+dari 8 karakter atau kedua isian tidak sama.
+
+\subsection{Latihan 3: Kalkulator Pesanan}
+
+Buat form berisi pilihan menu (\texttt{select})
+dan jumlah (\texttt{number}). Tampilkan total harga
+setiap kali isian berubah. Jangan lupa
+\texttt{Number()}.
+
+\subsection{Latihan 4: Kembangkan Studi Kasus}
+
+Tambahkan pada contoh form pendaftaran mitra:
+
+\begin{enumerate}
+    \item Field \textbf{Lokasi} (wajib, minimal 5 karakter).
+    \item Filter berdasarkan kategori menggunakan
+    \texttt{select}.
+    \item Tombol \textbf{Hapus Semua} dengan konfirmasi.
+\end{enumerate}
+
+\subsection{Latihan 5: To-Do List Tersimpan}
+
+Buat aplikasi daftar tugas: tambah tugas, tandai
+selesai, hapus tugas, dan data tetap ada setelah
+refresh menggunakan localStorage.
+
+% ==================================================
+\section{Evaluasi Pemahaman}
+% ==================================================
+
+Jawablah pertanyaan berikut menggunakan
+pemahaman sendiri.
+
+\begin{enumerate}
+    \item Apa fungsi atribut \texttt{for} pada
+    \texttt{<label>}?
+    \item Apa perbedaan \texttt{.value} dan
+    \texttt{.checked}?
+    \item Mengapa \texttt{event.preventDefault()}
+    diperlukan pada event submit?
+    \item Mengapa listener sebaiknya dipasang pada
+    event \texttt{submit} form, bukan \texttt{click}
+    tombol?
+    \item Apa fungsi \texttt{trim()} dalam validasi?
+    \item Mengapa validasi frontend saja tidak cukup?
+    \item Apa yang dilakukan \texttt{classList.toggle()}
+    dengan dua argumen?
+    \item Mengapa \texttt{textContent} lebih aman
+    daripada \texttt{innerHTML} untuk data pengguna?
+    \item Mengapa \texttt{JSON.stringify()} diperlukan
+    sebelum menyimpan ke localStorage?
+    \item Sebutkan dua keterbatasan localStorage.
+\end{enumerate}
+
+% ==================================================
+\section{Kriteria Penyelesaian}
+% ==================================================
+
+Peserta dinyatakan telah menyelesaikan materi
+ini apabila mampu:
+
+\begin{itemize}[label=$\square$]
+    \item Menyusun form dengan label yang terhubung ke input.
+    \item Mengambil nilai berbagai jenis input.
+    \item Menangani event submit tanpa reload halaman.
+    \item Memvalidasi field wajib, panjang teks, dan format.
+    \item Menampilkan pesan error per field dan pesan status.
+    \item Menyimpan data form ke array of objects.
+    \item Menampilkan data menggunakan fungsi render.
+    \item Menyimpan dan memuat data dari localStorage.
+    \item Menjelaskan alur kerja kode yang dibuat.
+\end{itemize}
+
+% ==================================================
+\section{Penutup}
+% ==================================================
+
+Dengan materi ini, peserta telah memiliki semua
+bekal frontend: struktur dengan HTML, tampilan
+dengan CSS, layout responsif, serta interaksi dan
+pengolahan data dengan JavaScript.
+
+Materi ini juga menutup rangkaian
+\textbf{Assignment 2}. Gunakan form pendaftaran
+mitra sebagai dasar pengerjaan assignment dan
+Project Fase 1 Frontend.
+
+Pada Fase Backend, data yang sekarang tersimpan
+di localStorage akan dikirim ke server dan disimpan
+di database sehingga dapat dilihat oleh semua
+pengguna.
+
+\begin{center}
+    \vspace{0.5cm}
+    \textbf{\Large Learn. Build. Understand.}
+
+    \vspace{0.2cm}
+    \textit{PROJECT DAWET}
+\end{center}
+
+% ==================================================
+\section*{Referensi Pembelajaran}
+% ==================================================
+
+Gunakan dokumentasi berikut sebagai referensi
+tambahan:
+
+\begin{enumerate}
+    \item MDN -- Web forms:
+    \url{https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Forms}
+
+    \item MDN -- Client-side form validation:
+    \url{https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Forms/Form_validation}
+
+    \item MDN -- Event.preventDefault():
+    \url{https://developer.mozilla.org/en-US/docs/Web/API/Event/preventDefault}
+
+    \item MDN -- Window.localStorage:
+    \url{https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage}
+
+    \item MDN -- Regular expressions:
+    \url{https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Regular_expressions}
+
+    \item javascript.info -- Forms, controls:
+    \url{https://javascript.info/forms-controls}
+\end{enumerate}
+
+\end{document}

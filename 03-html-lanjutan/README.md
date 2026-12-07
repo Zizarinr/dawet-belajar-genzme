@@ -1,172 +1,213 @@
-# Modul 03 — HTML Lanjutan
+# Pertemuan 03 — HTML Lanjutan
 
-**Fase 1 · Web Foundation · Pertemuan 3**
+**Fase 1A · Frontend · Pertemuan 3 · Menuju Assignment 1**
 
-> Dari satu halaman menjadi website: hyperlink, navigasi, relative path, dan semantic HTML.
+> Dari satu halaman menjadi satu website: beberapa halaman yang saling terhubung dan tersusun rapi.
 
 ---
 
-## Tujuan Pembelajaran
+## Di Pertemuan Ini
 
-Setelah menyelesaikan materi ini, peserta diharapkan mampu:
+Halaman profil UMKM dari Pertemuan 2 dikembangkan menjadi **website kecil** dengan beberapa halaman: Beranda, Tentang, Produk, dan Kontak.
 
-1. Menjelaskan fungsi hyperlink.
-2. Membuat link ke website lain.
-3. Membuat link antar halaman HTML.
-4. Memahami relative path sederhana.
-5. Membuat navigasi dengan `<nav>`.
-6. Memahami dasar `<section>` dan `<article>`.
-7. Membuat website sederhana multi-page.
+Setelah selesai, kamu bisa:
+
+1. Membuat link ke website lain dan ke halaman lain milikmu.
+2. Menulis **path** (alamat file) dengan benar, termasuk `../`.
+3. Membuat menu navigasi dengan `<nav>`.
+4. Menyusun halaman dengan tag semantic: `header`, `main`, `section`, `article`, `footer`.
+5. Memakai `<div>` sebagai kotak pembungkus.
+
+## Sebelum Mulai
+
+- [ ] Sudah membuat halaman profil UMKM ([Pertemuan 02](../02-html-dasar/README.md)).
+
+## Istilah Baru
+
+| Istilah | Arti sederhana | Contoh |
+|---------|----------------|--------|
+| **Link eksternal** | Link ke website lain (alamat lengkap `https://...`) | Link Instagram |
+| **Link internal** | Link ke halaman lain di website sendiri | `href="produk.html"` |
+| **Relative path** | Alamat file dihitung dari file yang sedang dibuka | `images/logo.png` |
+| **`../`** | "Naik satu folder" | `../index.html` |
+| **Navigasi** | Kumpulan link untuk berpindah halaman | Menu atas |
+| **Semantic HTML** | Memakai tag sesuai **makna** isinya | `<header>`, `<footer>` |
+| **`<div>`** | Kotak pembungkus tanpa makna khusus | Kotak kartu produk |
+| **Multi-page** | Website dengan beberapa halaman | — |
+
+Istilah lain: [Kamus Istilah](../KAMUS-ISTILAH.md).
+
+## Langkah Belajar
+
+1. Baca **Ringkasan Materi** di bawah.
+2. Baca modul lengkap: [`materi/Modul-03-HTML-Lanjutan.pdf`](materi/Modul-03-HTML-Lanjutan.pdf) (slide: `materi/Slide-03-HTML-Lanjutan.pptx`).
+3. Buka [`contoh/portal-umkm/index.html`](contoh/portal-umkm/index.html), lalu klik menu-menunya.
+4. Kerjakan **Praktik**, **Latihan**, lalu **Cek Pemahaman**.
 
 ---
 
 ## Ringkasan Materi
 
-### 1. Hyperlink dengan `<a>`
+### 1. Link ke Website Lain dan ke Halaman Sendiri
 
 ```html
+<!-- eksternal: alamat lengkap -->
 <a href="https://www.instagram.com/">Instagram</a>
-<a href="https://maps.google.com/">Google Maps</a>
+
+<!-- internal: cukup nama file, karena berada di folder yang sama -->
+<a href="tentang.html">Tentang Kami</a>
 ```
 
-`href` menentukan tujuan link; teks di antara tag pembuka dan penutup menjadi bagian yang bisa diklik. Link eksternal memakai URL lengkap (`https://...`).
-
-### 2. Link Antar Halaman dan Relative Path
+### 2. Path: "Dari file ini, file tujuan ada di mana?"
 
 ```
 portal-umkm/
 ├── index.html
 ├── tentang.html
-├── produk.html
-└── kontak.html
+├── images/
+│   └── warung.svg
+└── pages/
+    └── promo.html
 ```
 
-```html
-<!-- dari index.html -->
-<a href="tentang.html">Tentang</a>
-```
+| Dari file | Menuju | Tulis |
+|-----------|--------|-------|
+| `index.html` | `tentang.html` (folder sama) | `href="tentang.html"` |
+| `index.html` | `images/warung.svg` (masuk folder) | `src="images/warung.svg"` |
+| `pages/promo.html` | `index.html` (naik satu folder) | `href="../index.html"` |
 
-| Path | Arti |
-|------|------|
-| `tentang.html` | File di folder yang sama |
-| `images/logo.png` | File di subfolder `images/` |
-| `../index.html` | Naik satu folder, lalu buka `index.html` |
-| `/index.html` | Dari root website |
-
-Path pada `href` bekerja dengan logika yang sama seperti `src` pada gambar.
+Aturan path ini berlaku sama untuk `href` (link) dan `src` (gambar).
 
 ### 3. Navigasi dengan `<nav>`
 
 ```html
 <nav>
-    <ul>
-        <li><a href="index.html">Home</a></li>
-        <li><a href="tentang.html">Tentang</a></li>
-        <li><a href="produk.html">Produk</a></li>
-        <li><a href="kontak.html">Kontak</a></li>
-    </ul>
+    <a href="index.html">Beranda</a>
+    <a href="tentang.html">Tentang</a>
+    <a href="produk.html">Produk</a>
+    <a href="kontak.html">Kontak</a>
 </nav>
 ```
 
-Membungkus kumpulan link utama dengan `<nav>` memberi makna bahwa itu adalah navigasi situs.
+**Salin navigasi yang sama ke setiap halaman**, supaya pengunjung bisa berpindah dari halaman mana pun.
 
-### 4. Semantic HTML
+### 4. Semantic HTML: Tag yang Punya Makna
 
-Semantic HTML adalah penggunaan tag yang menjelaskan **makna** konten, bukan hanya tampilannya.
-
-| Tag | Fungsi |
-|-----|--------|
-| `<header>` | Bagian pembuka halaman/section: judul, logo |
-| `<nav>` | Kumpulan link navigasi |
-| `<main>` | Konten utama halaman (hanya satu per halaman) |
-| `<section>` | Pengelompokan konten dengan tema yang sama |
-| `<article>` | Konten mandiri yang bisa berdiri sendiri (berita, kartu produk) |
-| `<footer>` | Bagian penutup: copyright, kontak, link tambahan |
-
-```html
-<body>
-    <header>
-        <h1>Portal UMKM</h1>
-        <nav>...</nav>
-    </header>
-    <main>
-        <section>
-            <h2>Produk Unggulan</h2>
-            <article>
-                <h3>Keripik Singkong</h3>
-                <p>Renyah, cocok untuk camilan.</p>
-            </article>
-        </section>
-    </main>
-    <footer>
-        <p>&copy; 2026 Portal UMKM</p>
-    </footer>
-</body>
+```
+┌──────────────── <header> ────────────────┐
+│  Judul website + <nav> menu              │
+└──────────────────────────────────────────┘
+┌──────────────── <main> ──────────────────┐
+│  ┌──────────── <section> ─────────────┐  │
+│  │  Satu bagian bertema, misal "Menu"  │  │
+│  └─────────────────────────────────────┘  │
+│  ┌──────────── <article> ─────────────┐  │
+│  │  Isi mandiri, misal "Promo"         │  │
+│  └─────────────────────────────────────┘  │
+└──────────────────────────────────────────┘
+┌──────────────── <footer> ────────────────┐
+│  © 2026 Warung Berkah                    │
+└──────────────────────────────────────────┘
 ```
 
-### 5. Membangun Website Multi-page
+| Tag | Untuk |
+|-----|-------|
+| `<header>` | Bagian kepala: judul/logo dan navigasi |
+| `<nav>` | Menu navigasi |
+| `<main>` | Isi utama halaman (**satu** per halaman) |
+| `<section>` | Satu bagian dengan tema yang sama |
+| `<article>` | Isi yang bisa berdiri sendiri: pengumuman, berita |
+| `<footer>` | Bagian penutup: hak cipta, kontak |
 
-Halaman-halaman dihubungkan dengan link relatif, memiliki struktur dasar yang konsisten, dan memakai elemen semantic secara masuk akal. Ini adalah langkah dari "satu dokumen" menjadi "satu website".
+Tag-tag ini **tidak mengubah tampilan**. Gunanya membuat struktur halaman jelas, baik untuk kamu sendiri, mesin pencari, maupun pembaca layar.
 
----
+### 5. `<div>`: Kotak Pembungkus Serbaguna
 
-## File di Folder Ini
+Kalau tidak ada tag semantic yang cocok, pakai `<div>`. Contohnya untuk membungkus isi satu kartu produk:
 
-| File | Keterangan |
-|------|------------|
-| `DAWET_Meeting_03_HTML_Lanjutan_Modul.pdf` | Modul bacaan lengkap |
-| `DAWET_Meeting_03_HTML_Lanjutan_Modul.tex` | Sumber LaTeX modul |
-| `DAWET_Meeting_03_HTML_Lanjutan_Modern.pptx` | Slide presentasi |
-| `index.html` | Demo utama: `header`, `nav`, `main`, `footer`, semantic element, link internal & eksternal |
-| `info_pribadi.html` | Halaman kedua dengan navigasi kembali ke `index.html` |
-| `contact.html` | Halaman kontak |
-| `img1.jpg` | Aset gambar demo |
+```html
+<div>
+    <h3>Nasi Goreng</h3>
+    <p>Nasi goreng telur dengan kerupuk.</p>
+    <p>Rp12.000</p>
+</div>
+```
 
-**Catatan:** navigasi di `index.html` juga menautkan ke `../01-pengenalan-html/index.html` sebagai contoh link ke folder modul sebelumnya.
-
----
-
-## Praktik & Tugas
-
-Kembangkan halaman Modul 02 menjadi website kecil dengan minimal **Home, Tentang, dan Produk**.
-
-**Ketentuan:**
-
-1. Minimal tiga file HTML.
-2. Struktur dasar lengkap pada setiap halaman.
-3. Navigasi yang menghubungkan halaman.
-4. Minimal satu link eksternal.
-5. Penggunaan `header`, `nav`, `main`, `section`, dan `footer` secara masuk akal.
-6. Minimal satu gambar.
-
-**Bonus:** halaman Kontak, Google Maps, Instagram/WhatsApp, folder gambar yang rapi, dan `<article>` untuk konten mandiri.
-
-**Tugas GitHub:** simpan dalam struktur `minggu-03/portal-umkm/`, lakukan commit & push, lalu isi README dengan struktur halaman, daftar link, semantic element yang dipakai, kendala, hal baru, dan screenshot.
+Sekarang `<div>` belum terlihat berpengaruh. Mulai Pertemuan 4, kotak-kotak ini akan diberi warna, garis tepi, dan disusun berdampingan dengan CSS.
 
 ---
 
-## Checkpoint Pemahaman
+## Contoh Kode
+
+| File | Isi |
+|------|-----|
+| [`contoh/portal-umkm/index.html`](contoh/portal-umkm/index.html) | Beranda: header, nav, main, section, footer |
+| `contoh/portal-umkm/tentang.html` | Halaman Tentang |
+| `contoh/portal-umkm/produk.html` | Kartu produk dengan `<div>` dan promo dengan `<article>` |
+| `contoh/portal-umkm/kontak.html` | Link eksternal: WhatsApp, Instagram, Maps |
+| `contoh/portal-umkm/images/` | Gambar |
+
+Coba klik semua menu. Lalu buka `produk.html` dengan DevTools (`F12`) dan temukan tiga elemen `<div>`.
+
+---
+
+## Praktik: Website Multi-halaman
+
+1. Buat folder `DAWET/minggu-03/portal-umkm/`, lalu salin `index.html` dan `images/` dari `minggu-02`.
+2. Buat tiga halaman lagi: `tentang.html`, `produk.html`, `kontak.html`.
+3. Di **setiap** halaman:
+   - [ ] kerangka HTML lengkap,
+   - [ ] `<header>` berisi nama UMKM dan `<nav>` dengan link ke keempat halaman,
+   - [ ] `<main>` berisi minimal satu `<section>`,
+   - [ ] `<footer>` berisi hak cipta.
+4. Di `produk.html`, bungkus setiap produk dengan `<div>`.
+5. Di `kontak.html`, buat minimal satu link eksternal.
+6. Uji semua link: klik setiap menu dari setiap halaman.
+
+## Latihan
+
+1. Tambahkan `<article>` berisi promo di halaman Produk.
+2. Buat folder `pages/` berisi `promo.html`, lalu buat link dari `promo.html` kembali ke beranda dengan `../index.html`.
+3. Tambahkan link Google Maps di halaman Kontak.
+
+## Simpan Hasil Kerjamu
+
+Simpan folder `minggu-03/portal-umkm/`, karena akan diberi CSS di Pertemuan 4. **Belum perlu GitHub**; semua diunggah di [Pertemuan 07](../07-git-github-dokumentasi/README.md).
+
+---
+
+## Cek Pemahaman
 
 1. Apa perbedaan link eksternal dan internal?
-2. Apa fungsi `href`?
-3. Mengapa cara kerja path `href` mirip dengan `src`?
-4. Mengapa kumpulan link navigasi dibungkus dengan `<nav>`?
-5. Apa fungsi `<section>`?
-6. Kapan `<article>` masuk akal digunakan?
-7. Apa yang dimaksud semantic HTML?
+2. Dari `pages/promo.html`, bagaimana menulis link ke `index.html`? Mengapa?
+3. Mengapa navigasi perlu ditulis di setiap halaman?
+4. Apa bedanya `<section>` dan `<article>`?
+5. Kapan memakai `<div>`?
+
+## Kesalahan Umum
+
+| Gejala | Penyebab | Solusi |
+|--------|----------|--------|
+| Klik link muncul "File not found" | Nama file di `href` salah ketik, atau path keliru | Cocokkan nama file persis, termasuk huruf besar/kecil |
+| Link dari subfolder tidak jalan | Lupa `../` | Tambahkan `../` untuk naik satu folder |
+| Tampilan masih polos | Memang belum ada CSS | Normal! CSS dipelajari di Pertemuan 4 |
 
 ---
 
-## Persiapan Menuju CSS
+## Isi Folder
 
-Website pada tahap ini mungkin masih terlihat polos — itu normal. HTML menyusun struktur dan makna; CSS yang akan mengatur warna, ukuran teks, jarak, border, dan layout. Jangan terlalu sibuk mempercantik HTML secara manual.
-
----
+| Folder / file | Keterangan |
+|---------------|------------|
+| `README.md` | Panduan pertemuan ini |
+| `materi/Modul-03-HTML-Lanjutan.pdf` | Modul bacaan lengkap |
+| `materi/Slide-03-HTML-Lanjutan.pptx` | Slide presentasi |
+| `materi/sumber/` | Sumber LaTeX modul (untuk pengurus) |
+| `contoh/portal-umkm/` | Website contoh 4 halaman |
+| `arsip/` | File lama, tidak perlu dibaca |
 
 ## Referensi
 
-- MDN — [`<a>` Anchor Element](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/a)
-- MDN — [`<nav>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/nav)
+- MDN — [Creating links](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/Creating_links)
 - MDN — [Semantics](https://developer.mozilla.org/en-US/docs/Glossary/Semantics)
 
 ---
@@ -175,4 +216,4 @@ Website pada tahap ini mungkin masih terlihat polos — itu normal. HTML menyusu
 
 | ← Sebelumnya | Berikutnya → |
 |:---|:---|
-| [Modul 02 — HTML Dasar](../02-html-dasar/README.md) | [Modul 04 — CSS Dasar](../04-css-dasar/README.md) |
+| [Pertemuan 02 — HTML Dasar](../02-html-dasar/README.md) | [Pertemuan 04 — CSS Dasar](../04-css-dasar/README.md) |

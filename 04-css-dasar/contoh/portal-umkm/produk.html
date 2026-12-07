@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- link: menghubungkan file CSS ke halaman ini -->
+    <link rel="stylesheet" href="style.css">
+    <title>Warung Berkah — Produk</title>
+</head>
+<body>
+    <header>
+        <h1>Warung Berkah</h1>
+        <nav>
+            <a href="index.html">Beranda</a>
+            <a href="tentang.html">Tentang</a>
+            <a href="produk.html">Produk</a>
+            <a href="kontak.html">Kontak</a>
+        </nav>
+    </header>
+
+    <main>
+        <section>
+            <h2>Menu Produk</h2>
+
+            <!-- class="kartu-produk": label yang dipilih CSS dengan .kartu-produk
+                 Ketiga kartu memakai class yang sama, jadi tampilannya seragam. -->
+            <div class="kartu-produk">
+                <img class="foto-produk" src="images/produk.svg" alt="Ilustrasi sepiring nasi goreng">
+                <h3>Nasi Goreng</h3>
+                <p>Nasi goreng telur dengan kerupuk.</p>
+                <p class="harga">Rp12.000</p>
+            </div>
+
+            <div class="kartu-produk">
+                <h3>Mie Ayam</h3>
+                <p>Mie ayam dengan sawi dan pangsit.</p>
+                <p class="harga">Rp10.000</p>
+            </div>
+
+            <div class="kartu-produk">
+                <h3>Es Teh</h3>
+                <p>Teh manis dingin yang segar.</p>
+                <p class="harga">Rp4.000</p>
+            </div>
+        </section>
+
+        <!-- article: konten yang bisa berdiri sendiri, misalnya pengumuman -->
+        <article class="promo">
+            <h2>Promo Minggu Ini</h2>
+            <p>Beli 2 nasi goreng, gratis 1 es teh!</p>
+        </article>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Warung Berkah</p>
+    </footer>
+</body>
+</html>

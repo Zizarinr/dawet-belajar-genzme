@@ -1,21 +1,48 @@
-# Modul 05 — CSS Layout: Flexbox & Grid
+# Pertemuan 05 — CSS Layout: Flexbox & Grid
 
-**Fase 1 · Web Foundation · Pertemuan 5 · Pra-Assignment 1**
+**Fase 1A · Frontend · Pertemuan 5 · Menuju Assignment 1**
 
-> Mengatur posisi dan susunan elemen, bukan sekadar mempercantik halaman.
+> Mengatur posisi dan susunan elemen: menu berjajar rapi, kartu produk tersusun dalam kolom.
 
 ---
 
-## Tujuan Pembelajaran
+## Di Pertemuan Ini
 
-Setelah menyelesaikan materi ini, peserta diharapkan mampu:
+Kamu akan belajar dua cara modern menyusun tata letak halaman: **Flexbox** untuk menyusun satu baris/kolom, dan **Grid** untuk baris dan kolom sekaligus.
 
-1. Menjelaskan alasan penggunaan CSS Layout.
-2. Memahami container (elemen induk) dan item (elemen anak).
-3. Mengatur elemen satu arah menggunakan Flexbox.
-4. Menyusun elemen dalam baris dan kolom menggunakan CSS Grid.
-5. Memilih teknik layout sesuai kebutuhan halaman.
-6. Menerapkan Flexbox dan Grid pada proyek HTML sederhana.
+Setelah selesai, kamu bisa:
+
+1. Mengenali **container** (induk) dan **item** (anak).
+2. Menyusun navbar dengan Flexbox.
+3. Menyusun kartu produk dalam beberapa kolom dengan Grid.
+4. Memilih kapan memakai Flexbox dan kapan memakai Grid.
+
+## Sebelum Mulai
+
+- [ ] Paham class, padding, margin, dan border ([Pertemuan 04](../04-css-dasar/README.md)).
+
+## Istilah Baru
+
+| Istilah | Arti sederhana | Contoh |
+|---------|----------------|--------|
+| **Layout** | Tata letak elemen di halaman | Menu di atas, kartu berjajar |
+| **Container** | Elemen **induk** yang diberi `display: flex` atau `display: grid` | `<header class="navbar">` |
+| **Item** | Elemen **anak** langsung di dalam container | `<h2>` dan `<nav>` di dalam navbar |
+| **Flexbox** | Menyusun item dalam **satu arah** | Navbar, deretan tombol |
+| **Grid** | Menyusun item dalam **baris dan kolom** | Daftar kartu produk |
+| **Sumbu utama / sumbu silang** | Arah susunan item / arah tegak lurusnya | Jika item berjajar ke samping, sumbu utama = horizontal |
+| **`gap`** | Jarak antar-item | `gap: 20px` |
+| **`fr`** | "Satu bagian" dari ruang yang tersedia | `1fr 1fr` = 2 kolom sama lebar |
+
+Istilah lain: [Kamus Istilah](../KAMUS-ISTILAH.md).
+
+## Langkah Belajar
+
+1. Baca **Ringkasan Materi** di bawah.
+2. Baca modul lengkap: [`materi/Modul-05-CSS-Layout-Flexbox-Grid.pdf`](materi/Modul-05-CSS-Layout-Flexbox-Grid.pdf).
+3. Buka [`contoh/layout.html`](contoh/layout.html), lalu ubah nilai-nilai di `style.css`.
+4. Mainkan game gratis **[Flexbox Froggy](https://flexboxfroggy.com/#id)** (tersedia bahasa Indonesia) dan **[Grid Garden](https://cssgridgarden.com/)**.
+5. Kerjakan **Praktik**, **Latihan**, lalu **Cek Pemahaman**.
 
 ---
 
@@ -24,165 +51,139 @@ Setelah menyelesaikan materi ini, peserta diharapkan mampu:
 ### 1. Container dan Item
 
 ```html
-<div class="container">
-    <div class="item">Satu</div>
+<div class="container">        <!-- container (induk) -->
+    <div class="item">Satu</div>   <!-- item (anak) -->
     <div class="item">Dua</div>
     <div class="item">Tiga</div>
 </div>
 ```
 
-**Container** adalah elemen induk tempat item berkumpul; **item** adalah elemen anak di dalamnya. Ketika Flexbox atau Grid diterapkan pada container, seluruh item mengikuti aturan layout tersebut.
+Aturan layout ditulis pada **container**, dan semua item di dalamnya ikut tersusun.
 
-### 2. Flexbox — Satu Dimensi
-
-Flexbox menyusun item dalam satu arah: baris **atau** kolom.
+### 2. Flexbox: Menyusun Satu Arah
 
 ```css
-.container {
-    display: flex;
-    flex-direction: row;      /* row | column | row-reverse | column-reverse */
-    justify-content: center;  /* sumbu utama: flex-start | flex-end | center | space-between | space-around | space-evenly */
-    align-items: center;      /* sumbu silang */
-    gap: 20px;
+.navbar {
+    display: flex;                   /* 1. aktifkan Flexbox */
+    justify-content: space-between;  /* 2. sebar item: kiri & kanan */
+    align-items: center;             /* 3. sejajarkan tengah secara vertikal */
+    gap: 20px;                       /* 4. jarak antar-item */
 }
 ```
 
-- `justify-content` mengatur distribusi pada **main axis**.
-- `align-items` mengatur posisi pada **cross axis**.
-- Arah kedua sumbu mengikuti `flex-direction`: jika `row`, main axis horizontal; jika `column`, main axis vertikal.
+| Property | Fungsi | Nilai yang sering dipakai |
+|----------|--------|---------------------------|
+| `flex-direction` | Arah susunan | `row` (ke samping, bawaan), `column` (ke bawah) |
+| `justify-content` | Posisi di sepanjang arah susunan | `flex-start`, `center`, `space-between` |
+| `align-items` | Posisi di arah sebaliknya | `center`, `flex-start` |
+| `gap` | Jarak antar-item | `20px` |
 
-### 3. CSS Grid — Dua Dimensi
+```
+justify-content: space-between
 
-Grid menyusun item dalam baris dan kolom sekaligus.
+┌────────────────────────────────────────────┐
+│ [DAWET]                  [Beranda][Kontak] │
+└────────────────────────────────────────────┘
+```
+
+### 3. Grid: Baris dan Kolom
 
 ```css
 .cards {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    display: grid;                          /* aktifkan Grid */
+    grid-template-columns: repeat(3, 1fr);  /* 3 kolom sama lebar */
     gap: 20px;
 }
 ```
 
-`1fr` berarti satu bagian dari ruang yang tersedia. `repeat(3, 1fr)` menghasilkan tiga kolom sama lebar.
+```
+┌────────┐ ┌────────┐ ┌────────┐
+│ Kartu1 │ │ Kartu2 │ │ Kartu3 │
+└────────┘ └────────┘ └────────┘
+┌────────┐ ┌────────┐
+│ Kartu4 │ │ Kartu5 │      ← item ke-4 otomatis pindah ke baris baru
+└────────┘ └────────┘
+```
+
+`repeat(3, 1fr)` sama dengan `1fr 1fr 1fr`, yaitu tiga kolom yang lebarnya sama.
 
 ### 4. Flexbox atau Grid?
 
-| Kebutuhan | Pilihan yang sering sesuai |
-|-----------|---------------------------|
-| Navbar | Flexbox |
-| Menyejajarkan tombol | Flexbox |
-| Menu horizontal | Flexbox |
-| Galeri foto | Grid |
-| Daftar produk berbentuk kolom | Grid |
-| Dashboard dengan area baris & kolom | Grid |
+| Kebutuhan | Pilih |
+|-----------|-------|
+| Navbar, deretan menu atau tombol | **Flexbox** |
+| Menyejajarkan logo dan menu | **Flexbox** |
+| Daftar kartu produk, galeri foto | **Grid** |
+| Halaman dengan sidebar dan konten | **Grid** |
 
-Keduanya bisa dipakai bersama: Grid membagi halaman menjadi sidebar dan konten utama, lalu Flexbox menyusun tombol di dalam konten.
+Keduanya boleh dipakai bersamaan, misalnya navbar dengan Flexbox dan daftar produk dengan Grid.
 
 ---
 
-## File di Folder Ini
+## Contoh Kode
 
-| File | Keterangan |
-|------|------------|
-| `DAWET_Minggu_5_Pra_Assignment_1_CSS_Layout.pdf` | Modul bacaan lengkap |
-| `DAWET_Minggu_5_Pra_Assignment_1_CSS_Layout.tex` | Sumber LaTeX modul |
+| File | Isi |
+|------|-----|
+| [`contoh/layout.html`](contoh/layout.html) | Navbar dan tiga kartu |
+| [`contoh/style.css`](contoh/style.css) | Navbar dengan Flexbox, kartu dengan Grid (diberi komentar) |
 
-Folder ini hanya berisi materi bacaan. Kode praktik dibuat sendiri mengikuti panduan di bawah.
+Coba ubah:
 
----
-
-## Praktik Langsung
-
-Buat `layout.html` dan `style.css` dalam satu folder.
-
-**`layout.html`**
-
-```html
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Belajar CSS Layout</title>
-    <link rel="stylesheet" href="style.css">
-</head>
-<body>
-    <header class="navbar">
-        <h2>DAWET</h2>
-        <nav>
-            <a href="#">Beranda</a>
-            <a href="#">Tentang</a>
-            <a href="#">Kontak</a>
-        </nav>
-    </header>
-    <main>
-        <h1>Belajar CSS Grid</h1>
-        <section class="cards">
-            <div class="card">HTML</div>
-            <div class="card">CSS</div>
-            <div class="card">JavaScript</div>
-        </section>
-    </main>
-</body>
-</html>
-```
-
-**`style.css`**
-
-```css
-body {
-    font-family: Arial, sans-serif;
-    margin: 0;
-    padding: 20px;
-}
-
-.navbar {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-}
-
-nav {
-    display: flex;
-    gap: 20px;
-}
-
-.cards {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 20px;
-}
-
-.card {
-    background: #eeeeee;
-    padding: 30px;
-    text-align: center;
-}
-```
-
-Navbar memakai Flexbox, tiga kartu memakai Grid.
+- `justify-content: space-between` menjadi `center`. Apa yang terjadi?
+- `repeat(3, 1fr)` menjadi `repeat(2, 1fr)`.
+- Tambahkan kartu keempat di HTML.
 
 ---
 
-## Latihan Mandiri
+## Praktik
 
-1. Ubah posisi menu navigasi agar berada di sebelah kiri.
-2. Buat empat kartu menggunakan Grid.
-3. Ubah jarak antarkartu menjadi `30px`.
-4. Pastikan logo dan menu tetap sejajar secara vertikal.
-5. Ubah `flex-direction` dari `row` menjadi `column`, lalu amati perbedaannya.
+Terapkan layout ke website UMKM milikmu (salin dulu ke `minggu-05/`):
+
+1. Beri `class="navbar"` pada `<header>`, lalu susun nama UMKM dan menu dengan Flexbox.
+2. Jadikan `<nav>` sebagai Flexbox juga agar link berjajar dengan jarak `gap`.
+3. Bungkus kartu-kartu produk dengan `<div class="daftar-produk">`, lalu susun 3 kolom dengan Grid.
+4. Pastikan nama UMKM dan menu sejajar secara vertikal (`align-items: center`).
+
+## Latihan
+
+1. Pindahkan menu navigasi ke sebelah kiri.
+2. Buat empat kartu dan ubah jaraknya menjadi `30px`.
+3. Ubah `flex-direction` menjadi `column`, lalu jelaskan perbedaannya.
 
 ---
 
-## Evaluasi Pemahaman
+## Cek Pemahaman
 
-1. Apa perbedaan utama Flexbox dan CSS Grid?
-2. Apa fungsi container dan item?
-3. Apa perbedaan `justify-content` dan `align-items`?
-4. Mengapa Grid cocok untuk galeri foto atau daftar produk?
-5. Berikan satu contoh situasi ketika Flexbox dan Grid digunakan bersama.
+1. Apa perbedaan utama Flexbox dan Grid?
+2. Pada `<header class="navbar"><h2>..</h2><nav>..</nav></header>`, mana container dan mana item?
+3. Apa beda `justify-content` dan `align-items`?
+4. Mengapa Grid cocok untuk daftar produk?
+5. Beri satu contoh halaman yang memakai Flexbox dan Grid bersamaan.
 
-**Indikator keberhasilan:** mampu menjelaskan perbedaan keduanya, memakai `display: flex` dan `display: grid`, menyusun navbar serta kartu sederhana, dan memodifikasi layout yang sudah ada.
+## Kesalahan Umum
+
+| Gejala | Penyebab | Solusi |
+|--------|----------|--------|
+| `display: flex` tidak berpengaruh | Ditulis pada item, bukan pada container | Tulis di elemen **induk** |
+| Hanya sebagian elemen tersusun | Elemen yang ingin disusun bukan anak langsung container | Periksa struktur HTML di DevTools → Elements |
+| Kartu menempel satu sama lain | Belum ada `gap` | Tambahkan `gap: 20px` pada container |
+
+---
+
+## Isi Folder
+
+| Folder / file | Keterangan |
+|---------------|------------|
+| `README.md` | Panduan pertemuan ini |
+| `materi/Modul-05-CSS-Layout-Flexbox-Grid.pdf` | Modul bacaan lengkap |
+| `materi/sumber/` | Sumber LaTeX modul (untuk pengurus) |
+| `contoh/` | `layout.html` + `style.css` |
+
+## Referensi
+
+- [Flexbox Froggy](https://flexboxfroggy.com/#id) dan [Grid Garden](https://cssgridgarden.com/): game belajar
+- MDN — [Flexbox](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout/Flexbox)
+- MDN — [Grids](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout/Grids)
 
 ---
 
@@ -190,4 +191,4 @@ Navbar memakai Flexbox, tiga kartu memakai Grid.
 
 | ← Sebelumnya | Berikutnya → |
 |:---|:---|
-| [Modul 04 — CSS Dasar](../04-css-dasar/README.md) | [Modul 06 — Responsive Web Design](../06-responsive-web-design/README.md) |
+| [Pertemuan 04 — CSS Dasar](../04-css-dasar/README.md) | [Pertemuan 06 — Responsive Web Design](../06-responsive-web-design/README.md) |

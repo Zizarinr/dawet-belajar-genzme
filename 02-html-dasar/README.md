@@ -1,175 +1,196 @@
-# Modul 02 — HTML Dasar
+# Pertemuan 02 — HTML Dasar
 
-**Fase 1 · Web Foundation · Pertemuan 2**
+**Fase 1A · Frontend · Pertemuan 2 · Menuju Assignment 1**
 
-> Dari struktur HTML dasar menuju fondasi Portal UMKM Kampus.
+> Mengisi halaman dengan judul, paragraf, daftar, gambar, dan link, lalu menjadikannya halaman profil UMKM.
 
 ---
 
-## Tujuan Pembelajaran
+## Di Pertemuan Ini
 
-Setelah menyelesaikan materi ini, peserta diharapkan mampu:
+Kamu akan mengenal tag-tag HTML yang paling sering dipakai, lalu membuat **halaman profil sebuah UMKM**.
 
-1. Menjelaskan fungsi HTML dalam website.
-2. Membedakan tag, element, dan attribute.
-3. Membuat struktur dasar dokumen HTML.
-4. Menggunakan heading, paragraph, list, link, dan image.
-5. Membuat halaman profil UMKM sederhana.
+Setelah selesai, kamu bisa:
+
+1. Membedakan **tag**, **elemen**, dan **atribut**.
+2. Menulis struktur dasar halaman HTML.
+3. Memakai heading, paragraf, list, link, dan gambar.
+4. Membuat halaman profil UMKM sederhana.
+
+## Sebelum Mulai
+
+- [ ] Sudah bisa membuat dan membuka `index.html` ([Pertemuan 01](../01-pengenalan-html/README.md)).
+
+## Istilah Baru
+
+| Istilah | Arti sederhana | Contoh |
+|---------|----------------|--------|
+| **Tag** | Penanda dalam kurung sudut | `<p>`, `</p>` |
+| **Elemen** | Tag pembuka + isi + tag penutup | `<p>Halo</p>` |
+| **Atribut** | Informasi tambahan di dalam tag pembuka | `href="..."` |
+| **Heading** | Judul dan subjudul, `<h1>` sampai `<h6>` | `<h1>Warung</h1>` |
+| **List** | Daftar: `<ul>` tanpa nomor, `<ol>` bernomor | Daftar menu |
+| **Link** | Teks yang bisa diklik untuk pindah halaman | `<a href="...">` |
+| **Path** | Alamat sebuah file | `images/warung.svg` |
+
+Istilah lain: [Kamus Istilah](../KAMUS-ISTILAH.md).
+
+## Langkah Belajar
+
+1. Baca **Ringkasan Materi** di bawah.
+2. Baca modul lengkap: [`materi/Modul-02-HTML-Dasar.pdf`](materi/Modul-02-HTML-Dasar.pdf) (slide: `materi/Slide-02-HTML-Dasar.pptx`).
+3. Buka [`contoh/index.html`](contoh/index.html). Setiap tag di sana diberi komentar penjelas.
+4. Kerjakan **Praktik**, **Latihan**, lalu **Cek Pemahaman**.
 
 ---
 
 ## Ringkasan Materi
 
-### 1. Apa Itu HTML?
-
-HTML adalah *markup language* yang menyusun struktur dan memberi makna pada konten halaman web. Analogi yang dipakai di modul:
-
-| Teknologi | Peran |
-|-----------|-------|
-| HTML | Struktur dan ruangan rumah |
-| CSS | Warna, dekorasi, dan tampilan |
-| JavaScript | Interaksi dan perilaku |
-
-### 2. Tag, Element, dan Attribute
+### 1. Tag, Elemen, dan Atribut
 
 ```html
-<a href="https://example.com">Kunjungi website</a>
+<a href="https://wa.me/628123456789">Pesan lewat WhatsApp</a>
 ```
 
-- **Tag** — penanda dalam kurung sudut: `<a>` (pembuka) dan `</a>` (penutup).
-- **Element** — keseluruhan tag pembuka + isi + tag penutup.
-- **Attribute** — informasi tambahan pada tag, misalnya `href` yang berisi alamat tujuan.
+| Bagian | Pada contoh di atas |
+|--------|--------------------|
+| **Tag pembuka** | `<a href="https://wa.me/628123456789">` |
+| **Atribut** (di dalam tag pembuka) | `href="https://wa.me/628123456789"` |
+| **Isi** | `Pesan lewat WhatsApp` |
+| **Tag penutup** | `</a>` |
+| **Elemen** | Semuanya dari `<a ...>` sampai `</a>` |
 
-### 3. Struktur Dasar HTML
+- **Tag** memberi tahu browser jenis isi: `<a>` berarti link.
+- **Atribut** ditulis di tag pembuka dengan pola `nama="nilai"`.
+- **Elemen** adalah keseluruhannya.
+
+### 2. Heading dan Paragraf
 
 ```html
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <title>Halaman Saya</title>
-</head>
-<body>
-    <h1>Hello, DAWET!</h1>
-    <p>Ini halaman web pertama saya.</p>
-</body>
-</html>
+<h1>Warung Berkah</h1>          <!-- judul utama, cukup satu per halaman -->
+<h2>Menu Favorit</h2>           <!-- subjudul -->
+<p>Makanan rumahan untuk mahasiswa.</p>
 ```
 
-| Bagian | Fungsi |
-|--------|--------|
-| `<!DOCTYPE html>` | Memberi tahu browser bahwa dokumen memakai HTML5 |
-| `<html lang="id">` | Elemen akar; `lang` menandai bahasa dokumen |
-| `<head>` | Metadata: judul, charset, referensi CSS |
-| `<body>` | Konten utama yang tampil di browser |
+Pakai heading sesuai **urutan kepentingan** (h1 → h2 → h3), bukan untuk membesarkan tulisan. Ukuran huruf nanti diatur dengan CSS.
 
-### 4. Heading dan Paragraph
-
-Heading tersedia dari `<h1>` sampai `<h6>`. Gunakan berdasarkan tingkat kepentingan struktur konten, bukan sekadar memperbesar teks.
+### 3. List (Daftar)
 
 ```html
-<h1>Warung Berkah</h1>
-<h2>Menu Favorit</h2>
-<p>Kami menyediakan makanan rumahan dengan harga bersahabat.</p>
-```
-
-### 5. List
-
-```html
-<!-- Unordered list: tanpa urutan -->
-<ul>
+<ul>                    <!-- ul: daftar TANPA nomor -->
     <li>Nasi Goreng</li>
-    <li>Mie Ayam</li>
+    <li>Es Teh</li>
 </ul>
 
-<!-- Ordered list: berurutan -->
-<ol>
+<ol>                    <!-- ol: daftar BERNOMOR, urutan penting -->
     <li>Pilih menu</li>
     <li>Hubungi penjual</li>
-    <li>Konfirmasi pesanan</li>
 </ol>
 ```
 
-### 6. Link dan Gambar
+Setiap isi daftar memakai `<li>` (*list item*).
+
+### 4. Link
 
 ```html
-<a href="https://instagram.com/">Instagram UMKM</a>
-
-<img src="images/menu.jpg" alt="Foto menu makanan">
+<a href="https://www.instagram.com/">Instagram kami</a>
 ```
 
-- `href` — tujuan link (website lain, halaman lain, WhatsApp, atau bagian halaman).
-- `src` — lokasi file gambar.
-- `alt` — teks alternatif; penting untuk aksesibilitas dan saat gambar gagal dimuat.
+`href` berisi alamat tujuan. Teks di antara `<a>` dan `</a>` adalah bagian yang bisa diklik.
 
-### 7. Contoh Proyek: Profil UMKM
+### 5. Gambar
 
-Contoh lengkap di modul menggabungkan `h1`, `p`, `ul`, `li`, `a`, dan `href` menjadi satu halaman profil UMKM (nama usaha, deskripsi, daftar menu + harga, dan link WhatsApp).
+```html
+<img src="images/warung.svg" alt="Ilustrasi bangunan Warung Berkah">
+```
 
----
-
-## File di Folder Ini
-
-| File | Keterangan |
-|------|------------|
-| `DAWET_Meeting_02_HTML_Dasar_Modul.pdf` | Modul bacaan lengkap (versi final) |
-| `DAWET_Meeting_02_HTML_Dasar_Modul.tex` | Sumber LaTeX modul |
-| `DAWET_Meeting_02_HTML_Dasar_Modern.pptx` | Slide presentasi pertemuan |
-| `index.html` | Demo halaman: `header`, `nav`, `main`, gambar, list, tabel |
-| `index2.html` | Demo lengkap dengan komentar penjelas tiap tag: `head`, `header`, `main`, `footer`, list, tabel |
-| `latihan/index.html` | Halaman latihan dengan Bootstrap + tabel jadwal |
-| `latihan/about.html`, `blog.html`, `contact.html` | Halaman latihan multi-page |
-| `img1.jpg` | Aset gambar untuk `index2.html` |
-| `referensi.jpg` | Aset gambar untuk `index.html` |
-| `latihan/img/hehe.jpg` | Ikon/favicon untuk halaman latihan |
-
-**Catatan:**
-
-- `index2.html` paling berguna untuk dibaca berurutan karena setiap tag diberi komentar penjelas.
-- Tabel dibahas di demo (`index2.html`, `latihan/index.html`) sebagai pengayaan, meskipun bukan fokus utama modul.
-- `index.html` juga menautkan halaman Kontak dari folder `latihan/` sebagai contoh link antar folder.
+- `src` = lokasi file gambar. `images/warung.svg` artinya "file `warung.svg` di dalam folder `images`".
+- `alt` = penjelasan gambar. Muncul jika gambar gagal dimuat dan dibacakan untuk pengguna tunanetra.
+- `<img>` **tidak punya tag penutup**.
 
 ---
 
-## Praktik & Tugas
+## Contoh Kode
 
-Buat halaman **profil UMKM** dengan ketentuan:
+| File | Isi |
+|------|-----|
+| [`contoh/index.html`](contoh/index.html) | Profil Warung Berkah: h1, p, img, ul, ol, dan link. Setiap tag diberi komentar |
+| `contoh/images/warung.svg` | Gambar yang dipakai halaman |
 
-1. Satu judul utama menggunakan `<h1>`.
-2. Deskripsi singkat menggunakan `<p>`.
-3. Minimal tiga menu menggunakan `<ul>` dan `<li>`.
-4. Satu gambar menggunakan `<img>` dan `alt`.
-5. Satu link kontak menggunakan `<a>` dan `href`.
-6. Struktur `html`, `head`, dan `body` yang benar.
-
-**Tantangan tambahan:**
-
-- Link Instagram.
-- Daftar langkah pemesanan menggunakan `<ol>`.
-- Harga untuk setiap menu.
-- Komentar HTML untuk menandai bagian kode.
-- Judul halaman yang sesuai pada `<title>`.
-
-**Tugas GitHub:** simpan proyek di repository pribadi dan tambahkan README berisi identitas, judul proyek, deskripsi, teknologi, hal yang dipelajari, kendala & solusi, serta screenshot.
+Coba: ganti nama warung, tambah satu menu, lalu ganti `<ul>` menjadi `<ol>` dan amati bedanya.
 
 ---
 
-## Checkpoint Pemahaman
+## Praktik: Halaman Profil UMKM
 
-1. Apa fungsi HTML?
-2. Apa perbedaan tag, element, dan attribute?
-3. Apa fungsi `href` dan `src`?
-4. Kapan menggunakan `ul` dan kapan menggunakan `ol`?
-5. Apa perbedaan `head` dan `body`?
-6. Mengapa gambar sebaiknya memiliki attribute `alt`?
+Pilih satu UMKM (UMKM kampus, warung langganan, atau UMKM rekaan).
+
+1. Buat struktur folder:
+
+   ```
+   DAWET/
+   └── minggu-02/
+       ├── index.html
+       └── images/
+           └── (gambar UMKM-mu)
+   ```
+
+2. Tulis halaman `index.html` yang berisi:
+   - [ ] satu `<h1>` berisi nama UMKM,
+   - [ ] satu `<p>` deskripsi singkat,
+   - [ ] minimal tiga menu dengan `<ul>` dan `<li>`,
+   - [ ] satu gambar dengan `<img>` dan `alt`,
+   - [ ] satu link kontak (WhatsApp/Instagram) dengan `<a href>`.
+3. Buka dengan Live Server dan pastikan gambar muncul.
+
+> **Tips link WhatsApp:** `https://wa.me/628xxxx`. Angka `0` di depan nomor diganti `62`.
+
+## Latihan
+
+1. Tambahkan langkah pemesanan dengan `<ol>`.
+2. Tambahkan harga pada setiap menu.
+3. Beri komentar `<!-- ... -->` untuk menandai bagian-bagian halaman.
+4. Ganti isi `<title>` sesuai nama UMKM.
+
+## Simpan Hasil Kerjamu
+
+Simpan folder `minggu-02` dan jangan dihapus, karena akan dikembangkan di Pertemuan 3. **Belum perlu diunggah ke GitHub**; semua hasil latihan diunggah sekaligus di [Pertemuan 07](../07-git-github-dokumentasi/README.md). Catat hal baru dan kendalamu di `catatan.txt`.
 
 ---
+
+## Cek Pemahaman
+
+1. Apa perbedaan tag, elemen, dan atribut?
+2. Apa fungsi `href` dan `src`?
+3. Kapan memakai `<ul>` dan kapan memakai `<ol>`?
+4. Mengapa gambar perlu atribut `alt`?
+5. Mengapa `<h1>` cukup satu per halaman?
+
+## Kesalahan Umum
+
+| Gejala | Penyebab | Solusi |
+|--------|----------|--------|
+| Gambar tidak muncul (ikon rusak) | Path atau nama file salah, termasuk huruf besar/kecil | Pastikan `src` sama persis dengan nama file dan foldernya |
+| Semua teks setelah link ikut jadi link | Lupa menulis `</a>` | Tutup setiap tag yang dibuka |
+| Daftar tidak bernomor | Memakai `<ul>` | Ganti dengan `<ol>` |
+
+---
+
+## Isi Folder
+
+| Folder / file | Keterangan |
+|---------------|------------|
+| `README.md` | Panduan pertemuan ini |
+| `materi/Modul-02-HTML-Dasar.pdf` | Modul bacaan lengkap |
+| `materi/Slide-02-HTML-Dasar.pptx` | Slide presentasi |
+| `materi/sumber/` | Sumber LaTeX modul (untuk pengurus) |
+| `contoh/` | Kode contoh siap dibuka |
+| `arsip/` | File lama (modul versi sebelumnya dan latihan lama), tidak perlu dibaca |
 
 ## Referensi
 
 - MDN — [Basic HTML syntax](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/Basic_HTML_syntax)
-- MDN — [HTML Elements Reference](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements)
-- W3C — [Markup Validation Service](https://validator.w3.org/)
+- MDN — [HTML elements reference](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements)
 
 ---
 
@@ -177,4 +198,4 @@ Buat halaman **profil UMKM** dengan ketentuan:
 
 | ← Sebelumnya | Berikutnya → |
 |:---|:---|
-| [Modul 01 — Pengenalan HTML](../01-pengenalan-html/README.md) | [Modul 03 — HTML Lanjutan](../03-html-lanjutan/README.md) |
+| [Pertemuan 01 — Pengenalan Web & HTML](../01-pengenalan-html/README.md) | [Pertemuan 03 — HTML Lanjutan](../03-html-lanjutan/README.md) |

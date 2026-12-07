@@ -2,58 +2,89 @@
 
 > **Learn. Build. Understand.**
 
-Repo ini berisi materi, modul, dan kode contoh program belajar web development **DAWET** — Fase 1: *Web Foundation*. Materi disusun bertahap, mulai dari HTML, CSS, layout, responsive design, Git & GitHub, sampai dasar JavaScript.
+Selamat datang di materi **DAWET (Darussalam Web Development)**, study club pengembangan web HIMATIF Universitas Darussalam Gontor.
 
-Setiap folder adalah satu pertemuan/modul yang berdiri sendiri, lengkap dengan modul bacaan (PDF/PPTX), kode contoh, praktik, dan checkpoint.
-
----
-
-## Daftar Isi
-
-- [Peta Kurikulum](#peta-kurikulum)
-- [Alur Belajar](#alur-belajar)
-- [Struktur Repo](#struktur-repo)
-- [Cara Menggunakan Repo](#cara-menggunakan-repo)
-- [Konvensi Penamaan](#konvensi-penamaan)
-- [Catatan Fase](#catatan-fase)
+Materi ini disusun untuk kamu yang **benar-benar mulai dari nol**. Tidak perlu pengalaman membuat website. Cukup laptop, koneksi internet, dan kemauan untuk mencoba.
 
 ---
 
-## Peta Kurikulum
+## 🚀 Mulai dari Sini
 
-| # | Folder | Topik | Materi | Kode contoh |
-|---|--------|-------|--------|-------------|
-| 01 | [`01-pengenalan-html`](01-pengenalan-html/README.md) | Pengenalan HTML & halaman pertama | — | `index.html` |
-| 02 | [`02-html-dasar`](02-html-dasar/README.md) | HTML Dasar: tag, element, attribute, heading, list, link, image | PDF, TeX, PPTX | `index.html`, `index2.html`, `latihan/` |
-| 03 | [`03-html-lanjutan`](03-html-lanjutan/README.md) | HTML Lanjutan: hyperlink, relative path, semantic HTML, multi-page | PDF, TeX, PPTX | `index.html`, `info_pribadi.html`, `contact.html` |
-| 04 | [`04-css-dasar`](04-css-dasar/README.md) | CSS Dasar: selector, warna, tipografi, box model, styling navigasi | PDF, TeX, PPTX | `codingan-na/` |
-| 05 | [`05-css-layout-flexbox-grid`](05-css-layout-flexbox-grid/README.md) | CSS Layout: container & item, Flexbox, CSS Grid | PDF, TeX | — |
-| 06 | [`06-responsive-web-design`](06-responsive-web-design/README.md) | Responsive Web Design: viewport, satuan relatif, media queries | PDF | — |
-| 07 | [`07-git-github-dokumentasi`](07-git-github-dokumentasi/README.md) | Git & GitHub serta dokumentasi proyek dengan README.md | PDF | — |
-| 08 | [`08-javascript-dasar`](08-javascript-dasar/README.md) | JavaScript Dasar: variabel, operator, percabangan, perulangan, fungsi, array, object | PDF, TeX | — |
+1. **Siapkan alat** → buka [**Modul 00 — Persiapan**](00-persiapan/README.md) (install Chrome, VS Code, Live Server).
+2. **Belajar per pertemuan** → mulai dari [Pertemuan 01](01-pengenalan-html/README.md), ikuti urutannya.
+3. **Bingung istilah?** → buka [**Kamus Istilah**](KAMUS-ISTILAH.md).
+4. **Kerjakan tugas** → lihat [Tugas & Sertifikasi](tugas-fase-1a-frontend/README.md).
 
 ---
 
-## Alur Belajar
+## Peta Belajar Fase 1A — Frontend
+
+| # | Pertemuan | Kamu akan belajar… | Tugas |
+|---|-----------|--------------------|-------|
+| 00 | [Persiapan](00-persiapan/README.md) | Install alat, membuat folder latihan, mengenal DevTools | — |
+| 01 | [Pengenalan Web & HTML](01-pengenalan-html/README.md) | Cara kerja website dan halaman HTML pertama | A1 |
+| 02 | [HTML Dasar](02-html-dasar/README.md) | Judul, paragraf, daftar, gambar, link → profil UMKM | A1 |
+| 03 | [HTML Lanjutan](03-html-lanjutan/README.md) | Website beberapa halaman, navigasi, tag semantic, `div` | A1 |
+| 04 | [CSS Dasar](04-css-dasar/README.md) | Warna, huruf, class, jarak (box model) | A1 |
+| 05 | [CSS Layout](05-css-layout-flexbox-grid/README.md) | Menyusun navbar (Flexbox) dan kartu produk (Grid) | A1 |
+| 06 | [Responsive Web Design](06-responsive-web-design/README.md) | Tampilan yang pas di HP dan laptop | A1 |
+| 07 | [Git, GitHub & Dokumentasi](07-git-github-dokumentasi/README.md) | Mengunggah proyek ke GitHub dan menulis README | A1 |
+| 08 | [JavaScript Dasar](08-javascript-dasar/README.md) | Variabel, percabangan, perulangan, fungsi, array | A2 |
+| 09 | [DOM Manipulation](09-dom-manipulation/README.md) | Mengubah halaman saat tombol diklik | A2 |
+| 10 | [JS Lanjutan & Form](10-js-lanjutan-form/README.md) | Form, validasi, menyimpan data di browser | A2 |
+
+**A1** = [Assignment 1](tugas-fase-1a-frontend/assignment-1.md) · **A2** = [Assignment 2](tugas-fase-1a-frontend/assignment-2.md)
 
 ```
-HTML Dasar ──► HTML Lanjutan ──► CSS Dasar ──► CSS Layout
-   (02)            (03)             (04)           (05)
-                                                    │
-                                                    ▼
-JavaScript ◄── Git & GitHub ◄── Responsive Web Design
-   (08)            (07)                (06)
+ HTML (01–03) ──► CSS (04–06) ──► GitHub (07) ──► ★ Assignment 1
+                                                        │
+ ★ Project ◄── ★ Assignment 2 ◄── JavaScript (08–10) ◄──┘
+     │
+     ▼
+ 🎓 Sertifikat Frontend ──► Fase 1B Backend (menyusul)
 ```
 
-Urutan yang disarankan:
+---
 
-1. **Modul 01–03** — bangun fondasi struktur halaman: satu halaman, lalu website multi-page.
-2. **Modul 04** — pelajari cara memberi tampilan pada struktur yang sudah ada.
-3. **Modul 05–06** — susun layout dengan Flexbox/Grid, lalu buat tampilan menyesuaikan ukuran layar.
-4. **Modul 07** — unggah dan dokumentasikan proyek di GitHub.
-5. **Modul 08** — tambahkan interaksi dan logika dengan JavaScript.
+## Cara Belajar Setiap Pertemuan
 
-Modul 02–07 merupakan bekal untuk menyelesaikan **Pra-Assignment 1: Web Foundation**. Modul 08 menjadi jembatan menuju tahap JavaScript.
+Setiap folder pertemuan memiliki susunan yang sama:
+
+```
+NN-nama-pertemuan/
+├── README.md   ← 1. MULAI DI SINI: ringkasan, istilah baru, langkah praktik
+├── materi/     ← 2. modul PDF (bacaan lengkap) dan slide
+├── contoh/     ← 3. kode contoh siap dibuka di browser
+└── arsip/      ←    file lama (abaikan saja)
+```
+
+1. Baca **README** pertemuan.
+2. Baca **PDF** di folder `materi/`.
+3. Buka kode di folder **`contoh/`** dengan Live Server, ubah sedikit, lalu amati.
+4. Ketik ulang dan kerjakan **praktik** di folder latihanmu sendiri (`DAWET/minggu-NN/`).
+5. Kerjakan **latihan** dan jawab **cek pemahaman**.
+
+> 💡 **Ketik ulang, jangan copy-paste.** Mengetik sendiri memang lebih lambat, tetapi membuatmu jauh lebih cepat paham.
+
+---
+
+## Tugas & Sertifikasi
+
+Fase 1 dibagi menjadi dua tahap dengan **sertifikat masing-masing**:
+
+| Tahap | Cakupan | Status |
+|-------|---------|--------|
+| **Fase 1A — Frontend** | HTML, CSS, Responsive, Git & GitHub, JavaScript, DOM, Form | ✅ Materi lengkap |
+| **Fase 1B — Backend** | Server, API, Database | 🔜 Menyusul |
+
+| Tugas | Setelah | Hasil akhir | Lolos jika |
+|-------|---------|-------------|------------|
+| [Assignment 1 — Web Foundation](tugas-fase-1a-frontend/assignment-1.md) | Pertemuan 07 | Website profil UMKM multi-halaman & responsif | Skor ≥ 70 |
+| [Assignment 2 — JavaScript Interaktif](tugas-fase-1a-frontend/assignment-2.md) | Pertemuan 10 | Website + dark mode, data produk dari JS, form pendaftaran | Skor ≥ 70 |
+| [Project Fase 1A — Mini Direktori UMKM Kampus](tugas-fase-1a-frontend/project-fase-1a.md) | Lolos A1 & A2 | Direktori UMKM 5 halaman, online di GitHub Pages, + demo | Skor ≥ 75 |
+| [Sertifikasi Frontend](tugas-fase-1a-frontend/sertifikasi.md) | Lolos project | Certificate of Frontend Foundation Completion | — |
+
+Ketentuan lengkap, timeline, dan template pengumpulan ada di folder [`tugas-fase-1a-frontend/`](tugas-fase-1a-frontend/README.md).
 
 ---
 
@@ -61,83 +92,26 @@ Modul 02–07 merupakan bekal untuk menyelesaikan **Pra-Assignment 1: Web Founda
 
 ```
 dawet-belajar-genzme/
-├── README.md                        ← kamu di sini (peta kurikulum)
-│
+├── README.md                      ← halaman ini
+├── KAMUS-ISTILAH.md               ← arti istilah teknis
+├── 00-persiapan/                  ← install alat & cara belajar
 ├── 01-pengenalan-html/
-│   └── README.md + index.html
 ├── 02-html-dasar/
-│   ├── README.md
-│   ├── DAWET_Meeting_02_HTML_Dasar_Modul.pdf / .tex
-│   ├── DAWET_Meeting_02_HTML_Dasar_Modern.pptx
-│   ├── index.html, index2.html
-│   ├── img1.jpg, referensi.jpg
-│   └── latihan/                     ← latihan multi-page + Bootstrap
 ├── 03-html-lanjutan/
-│   ├── README.md
-│   ├── DAWET_Meeting_03_HTML_Lanjutan_Modul.pdf / .tex
-│   ├── DAWET_Meeting_03_HTML_Lanjutan_Modern.pptx
-│   └── index.html, info_pribadi.html, contact.html
 ├── 04-css-dasar/
-│   ├── README.md
-│   ├── DAWET_Week_04_CSS_Dasar_Modul_Rinci.pdf / .tex
-│   ├── DAWET_Week_04_CSS_Dasar_Modern.pptx
-│   └── codingan-na/                 ← contoh HTML + CSS
 ├── 05-css-layout-flexbox-grid/
-│   ├── README.md
-│   └── DAWET_Minggu_5_Pra_Assignment_1_CSS_Layout.pdf / .tex
 ├── 06-responsive-web-design/
-│   ├── README.md
-│   └── DAWET_Minggu_6_Pra_Assignment_1_Responsive_Web_Design.pdf
 ├── 07-git-github-dokumentasi/
-│   ├── README.md
-│   └── Pertemuan 7 - Github & Dokumentasi.pdf
-└── 08-javascript-dasar/
-    ├── README.md
-    └── Pertemuan 8 - JavaScript.pdf / .tex
+├── 08-javascript-dasar/
+├── 09-dom-manipulation/
+├── 10-js-lanjutan-form/
+└── tugas-fase-1a-frontend/        ← assignment, project, sertifikasi
 ```
 
 ---
 
-## Cara Menggunakan Repo
+## Catatan untuk Pengurus
 
-**Membaca materi**
-
-Buka file PDF di folder modul. File `.tex` disediakan bagi yang ingin mempelajari atau mengubah sumber modul (butuh LaTeX untuk kompilasi). File `.pptx` adalah versi presentasi.
-
-**Menjalankan kode contoh**
-
-Tidak perlu server atau instalasi apa pun:
-
-1. Buka folder modul.
-2. Klik dua kali `index.html`, atau klik kanan → *Open with* → browser.
-3. Untuk modul 04, buka `04-css-dasar/codingan-na/index.html` (CSS eksternal sudah terhubung).
-
-Alternatif: gunakan ekstensi **Live Server** di VS Code agar halaman otomatis *reload* setiap kali file disimpan.
-
-**Mengerjakan latihan**
-
-Setiap README modul memuat bagian *Praktik & Tugas* dan *Checkpoint Pemahaman*. Kerjakan di folder terpisah agar kode contoh tetap utuh.
-
----
-
-## Konvensi Penamaan
-
-- Folder modul: `NN-topik-kebab-case` — angka dua digit untuk urutan, huruf kecil, tanpa spasi.
-- README modul: selalu `README.md` di dalam folder modul (GitHub merender otomatis).
-- Nama file modul mengikuti pola `DAWET_<Pertemuan>_<Topik>_Modul.<ext>`.
-- Setiap modul menautkan modul sebelum dan sesudahnya pada bagian **Navigasi**.
-
----
-
-## Catatan Fase
-
-| Tahap | Cakupan |
-|-------|---------|
-| **Fase 1 — Web Foundation** | Modul 01–07: HTML, CSS, CSS Layout, Responsive Design, Git & GitHub |
-| **Lanjutan** | Modul 08: JavaScript Dasar sebagai fondasi interaksi |
-
-Modul 05 dan 06 sama-sama bagian dari rangkaian **Pra-Assignment 1** (Fase 1). Modul 07 menutup fase dengan pengumpulan proyek ke GitHub beserta dokumentasinya.
-
----
-
-*Dokumen ini adalah peta kurikulum. Untuk penjelasan lengkap setiap topik, buka `README.md` di folder modul yang bersangkutan.*
+- Sumber LaTeX setiap modul ada di `NN-.../materi/sumber/`. Untuk meng-compile ulang, gunakan Overleaf atau TeX Live (`pdflatex`).
+- Folder `arsip/` berisi versi lama modul dan contoh kode yang sudah diganti. File di sana tidak dipakai peserta, tetapi disimpan sebagai riwayat.
+- Konvensi nama: folder `NN-topik`, modul `materi/Modul-NN-Topik.pdf`, slide `materi/Slide-NN-Topik.pptx`.

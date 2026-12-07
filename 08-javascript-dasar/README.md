@@ -1,22 +1,52 @@
-# Modul 08 — JavaScript Dasar
+# Pertemuan 08 — JavaScript Dasar
 
-**Fase 1 · Web Foundation · Pertemuan 8**
+**Fase 1A · Frontend · Pertemuan 8 · Menuju Assignment 2**
 
-> Variabel menyimpan data, operator memproses nilai, percabangan mengambil keputusan, perulangan mengulang tugas, fungsi merapikan kode.
+> HTML menyusun isi, CSS mengatur tampilan, dan JavaScript membuat halaman bisa **berpikir**: menghitung, memilih, dan mengulang.
 
 ---
 
-## Tujuan Pembelajaran
+## Di Pertemuan Ini
 
-Setelah menyelesaikan materi ini, peserta diharapkan mampu:
+Kamu mulai belajar bahasa pemrograman pertama di DAWET. Hasil program di pertemuan ini ditampilkan di **Console** browser, belum di halaman. Mengubah halaman dengan JavaScript dipelajari di Pertemuan 9.
 
-1. Menjelaskan peran JavaScript dalam website.
-2. Menambahkan JavaScript ke halaman HTML dan memakai console.
-3. Membuat variabel serta memahami tipe data dasar.
-4. Menggunakan operator aritmatika, perbandingan, dan logika.
-5. Membuat percabangan dan perulangan.
-6. Membuat fungsi dengan parameter dan `return`.
-7. Mengolah array dan object sederhana.
+> Sudah pernah belajar dasar pemrograman (misalnya Python atau C++) di kuliah? Konsepnya sama: variabel, percabangan, perulangan, fungsi. Yang berbeda hanya cara menulisnya.
+
+Setelah selesai, kamu bisa:
+
+1. Menghubungkan file JavaScript ke HTML dan memakai Console.
+2. Membuat variabel dan mengenali tipe data dasar.
+3. Memakai operator, percabangan (`if`), dan perulangan (`for`).
+4. Membuat fungsi dengan parameter dan `return`.
+5. Mengolah array dan object sederhana.
+
+## Sebelum Mulai
+
+- [ ] Sudah menyelesaikan Pertemuan 1–7 (dan sebaiknya Assignment 1).
+- [ ] Sudah tahu cara membuka DevTools (`F12`).
+
+## Istilah Baru
+
+| Istilah | Arti sederhana | Contoh |
+|---------|----------------|--------|
+| **Console** | Tab di DevTools untuk melihat hasil program dan pesan error | `F12` → Console |
+| **Variabel** | Kotak bernama untuk menyimpan data | `let total = 0;` |
+| **String / Number / Boolean** | Teks / angka / benar-salah | `"Kopi"`, `15000`, `true` |
+| **Operator** | Simbol untuk menghitung atau membandingkan | `+`, `===`, `&&` |
+| **Percabangan** | Menjalankan kode jika syarat terpenuhi | `if (...) { }` |
+| **Perulangan** | Menjalankan kode berulang kali | `for (...) { }` |
+| **Fungsi** | Kumpulan kode bernama yang bisa dipanggil berkali-kali | `function hitung() { }` |
+| **Array** | Daftar data; urutannya dimulai dari **0** | `["Kopi", "Teh"]` |
+| **Object** | Data berpasangan *nama: nilai* | `{ nama: "Kopi", harga: 15000 }` |
+
+Istilah lain: [Kamus Istilah](../KAMUS-ISTILAH.md).
+
+## Langkah Belajar
+
+1. Baca **Ringkasan Materi** di bawah.
+2. Baca modul lengkap: [`materi/Modul-08-JavaScript-Dasar.pdf`](materi/Modul-08-JavaScript-Dasar.pdf).
+3. Buka [`contoh/index.html`](contoh/index.html), tekan `F12` → **Console**, lalu baca [`contoh/script.js`](contoh/script.js) baris demi baris.
+4. Kerjakan **Praktik Terpadu**, **Latihan**, lalu **Evaluasi Pemahaman**.
 
 ---
 
@@ -152,20 +182,20 @@ produk.stok = 8;    // mengubah properti
 
 ---
 
-## File di Folder Ini
+## Contoh Kode
 
-| File | Keterangan |
-|------|------------|
-| `Pertemuan 8 - JavaScript.pdf` | Modul bacaan lengkap |
-| `Pertemuan_8.tex` | Sumber LaTeX modul |
+| File | Isi |
+|------|-----|
+| [`contoh/index.html`](contoh/index.html) | Halaman berisi petunjuk membuka Console |
+| [`contoh/script.js`](contoh/script.js) | Program perhitungan belanja (bagian *Praktik Terpadu*), diberi komentar bernomor |
 
-Folder ini hanya berisi materi bacaan; kode praktik dibuat sendiri sebagai `script.js`.
+Coba ubah jumlah barang di `script.js`, simpan, lalu refresh halaman. Apakah pesan diskonnya berubah?
 
 ---
 
 ## Praktik Terpadu: Sistem Perhitungan Belanja
 
-Buat `script.js` berisi data produk, lalu hitung total belanja dan tentukan diskon.
+Buat `script.js` berisi data produk (kode lengkapnya juga ada di `contoh/script.js`), lalu hitung total belanja dan tentukan diskon.
 
 ```javascript
 const daftarProduk = [
@@ -229,6 +259,26 @@ Program ini menggabungkan **array of objects**, **fungsi**, **perulangan**, **va
 
 ---
 
+## Kesalahan Umum
+
+| Gejala | Penyebab | Solusi |
+|--------|----------|--------|
+| Console kosong | File JS belum terhubung, atau nama/path di `src` salah | Periksa `<script src="script.js">` |
+| `Uncaught ReferenceError: ... is not defined` | Nama variabel salah ketik (huruf besar/kecil berbeda) | `totalBelanja` ≠ `totalbelanja` |
+| `Uncaught SyntaxError` | Kurung, kutip, atau kurawal tidak lengkap | Lihat nomor baris di pesan error, lalu periksa sekitarnya |
+| `"15000" + 1000` menjadi `"150001000"` | Salah satu nilai bertipe string | Pastikan angka tidak ditulis dalam tanda kutip |
+
+---
+
+## Isi Folder
+
+| Folder / file | Keterangan |
+|---------------|------------|
+| `README.md` | Panduan pertemuan ini |
+| `materi/Modul-08-JavaScript-Dasar.pdf` | Modul bacaan lengkap |
+| `materi/sumber/` | Sumber LaTeX modul (untuk pengurus) |
+| `contoh/` | `index.html` + `script.js` |
+
 ## Referensi
 
 - MDN — [JavaScript](https://developer.mozilla.org/en-US/docs/Web/JavaScript)
@@ -242,4 +292,4 @@ Program ini menggabungkan **array of objects**, **fungsi**, **perulangan**, **va
 
 | ← Sebelumnya | Berikutnya → |
 |:---|:---|
-| [Modul 07 — Git & GitHub](../07-git-github-dokumentasi/README.md) | — (akhir Fase 1) |
+| [Pertemuan 07 — Git, GitHub & Dokumentasi](../07-git-github-dokumentasi/README.md) | [Pertemuan 09 — DOM Manipulation](../09-dom-manipulation/README.md) |
